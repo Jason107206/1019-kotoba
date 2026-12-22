@@ -224,10 +224,12 @@ function vocabRebuildCard(round){
   const full=vocabRebuildFull(round,limit);
   const slots=units.map((expected,i)=>{
     const index=round.chosen[i];
-    if(index==null)return `<span class="vocabulary-slot empty">${i+1}</span>`;
+    if(index==null)return `<span class="vocab-rebuild-slot"><span class="vocabulary-slot empty">${i+1}</span></span>`;
     const tile=round.tileBank[index];
-    const grade=round.checked?(rebuildCorrect(tile,expected)?' correct':' wrong'):'';
-    return `<button type="button" class="tile jp vocabulary-slot filled${grade}" data-vocab="slot" data-vocab-index="${i}" ${round.checked?'disabled':''}>${esc(tile)}</button>`;
+    const wrong=round.checked&&!rebuildCorrect(tile,expected);
+    const grade=round.checked?(wrong?' wrong':' correct'):'';
+    const correction=wrong?`<span class="vocab-rebuild-correction jp" lang="ja">${esc(expected)}</span>`:'';
+    return `<span class="vocab-rebuild-slot"><button type="button" class="tile jp vocabulary-slot filled${grade}" data-vocab="slot" data-vocab-index="${i}" ${round.checked?'disabled':''}>${esc(tile)}</button>${correction}</span>`;
   }).join('');
   const bank=round.checked?'':`<div class="token-bank vocab-rebuild-bank">${round.tileBank.map((unit,index)=>{
     const selected=round.chosen.includes(index);
