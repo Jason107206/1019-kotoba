@@ -205,10 +205,10 @@ function quiz2WideScene(word){
  if(plan.strategy==='spatial'||plan.strategy==='action-context'||plan.strategy==='conversation'||plan.strategy==='occupation')return true;
  return plan.strategy==='context'&&['family','together','person','address','alone','languages','break','morning','night'].includes(plan.context);
 }
-function quiz2Card(row){
+function quiz2Card(row,formCopy=quiz2FormCopy){
  const ids=row.map(w=>w.id).join(' '),banner=row.some(w=>['3-01','3-02','3-03'].includes(w.id));
  const visualWord=LULU_WORD_PLANS[row[0].id]?row[0]:wordBy('2-36');
- return `<article class="paper lexical-card quiz2-card${row.length>1?' quiz2-card-pair':''}${quiz2WideScene(row[0])?' quiz2-card-scene':''}${banner?' quiz2-card-banner':''}" data-lexical-id="${ids}"><div class="lexical-card-visual">${visualWord?luluPreviewVisual(visualWord):''}</div><div class="lexical-card-copy">${row.map(quiz2FormCopy).join('')}</div></article>`;
+ return `<article class="paper lexical-card quiz2-card${row.length>1?' quiz2-card-pair':''}${quiz2WideScene(row[0])?' quiz2-card-scene':''}${banner?' quiz2-card-banner':''}" data-lexical-id="${ids}"><div class="lexical-card-visual">${visualWord?luluPreviewVisual(visualWord):''}</div><div class="lexical-card-copy">${row.map(formCopy).join('')}</div></article>`;
 }
 function quiz2Preview(group,tag='h2'){
  const [,en,zh]=quiz2GroupMeta(group),rows=quiz2Rows(group);if(!rows.length)return '';

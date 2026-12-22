@@ -112,6 +112,7 @@ function vocabCommitFeedback(round,ok){
   if(round.activity==='adaptive')round.answered=(round.answered||0)+1;
 }
 function vocabSubmit(round){
+  if(round.checked&&round.activity==='rebuild'&&state.learningReturn==='vocabulary-content')return;
   const word=wordBy(round.q.id);
   if(round.q.stage==='match'){
     if(!round.selected)return;
@@ -142,6 +143,7 @@ function vocabSubmit(round){
     if(!rebuildReady(answer,target))return;
     const ok=rebuildCorrect(answer,target);
     round.checked=true;round.final=true;round.result=ok;vocabCommitFeedback(round,ok);
+    if(round.activity==='rebuild'&&state.learningReturn==='vocabulary-content')record('vocabularyRebuild',word.id,ok);
     if(round.activity==='adaptive'){vocabEnqueue(round,ok?{id:word.id,stage:'recall'}:{id:word.id,stage:'rebuild'});if(!ok)vocabAddExtra(round,1);}
     else if(ok)vocabMarkComplete(round,word.id);
     return;

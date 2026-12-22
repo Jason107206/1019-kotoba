@@ -269,3 +269,13 @@ h2{font-size:22px;line-height:1.35}h3{font-size:18px}
 .question-word-exercise .option.wrong:disabled,.question-word-exercise .option.wrong{background:var(--md-error-container);border-color:var(--md-error);color:var(--md-on-error-container);opacity:1}
 .question-word-exercise .option:disabled{opacity:1}
 .question-word-exercise .option-state,.question-word-exercise .pair-check{display:none}
+
+/* Standalone vocabulary uses the compact Quiz 2 layout with its own filters. */
+.standalone-vocabulary .quiz2-categories .filter-chip-options{display:flex;flex-wrap:nowrap;overflow-x:auto}
+.standalone-vocabulary .quiz2-categories .filter-chip{flex:0 0 auto}
+.standalone-filters,.standalone-practice{margin-top:16px}
+.standalone-filters summary,.standalone-practice summary,.standalone-card-details summary{cursor:pointer;color:var(--md-primary)}
+.standalone-filters .search-field{margin-top:12px}
+.standalone-practice .card-actions{margin-top:12px}
+.standalone-card-details{grid-column:1/-1;font-size:14px;color:var(--md-on-surface-variant)}
+.standalone-card-details p{margin:8px 0}
