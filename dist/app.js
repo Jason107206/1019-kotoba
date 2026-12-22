@@ -66,7 +66,6 @@ const icon=k=>`<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" data-ico
 const button=(label,action,cls='',attrs='')=>{const symbol=/Undo$/.test(action)?'undo':/Clear$/.test(action)||action==='clearTiles'?'clear':/Check$/.test(action)||['checkWrite','checkSentence'].includes(action)?'check':null;return `<button class="button ${cls}" data-action="${action}" ${attrs}>${symbol?icon(symbol):''}${label}</button>`;};
 const sourceTag=w=>`${wordChapters(w).map(ch=>translateText(chapterLabel(ch))).join(' / ')} · ${translateText(VOCAB_CATEGORY_BY_WORD.get(w.id).label)}`;
 const STUDY_MODES=[
- {id:'quiz2',label:'Quiz 2 Revision',symbol:'match',copy:'Revise Chapters 3 and 4 vocabulary, question words and particles.',detail:()=>nL('Rebuild, Question Words, Particles','重組、疑問詞、助詞')},
  {id:'vocabulary-menu',label:'Vocabulary',symbol:'vocabulary',copy:'Learn words, meanings, readings and written forms.',detail:()=>`${VOCABULARY_WORDS.length} ${nL('playable words','可練習詞條')}`},
  {id:'grammar',label:'Grammar & Sentences',symbol:'grammar',copy:'Learn sentence patterns and complete or construct sentences.',detail:()=>`${PATTERNS.length} ${nL('patterns','句型')}`},
  {id:'questions',label:'Question Words',symbol:'sentences',copy:'Learn question words, readings, kanji and examples.',detail:()=>`${questionWords().length} ${nL('question words','疑問詞')}`},
