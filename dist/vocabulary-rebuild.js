@@ -28,7 +28,7 @@ function rebuildTileInputs(round,target,prefix='vocabulary'){
   return `<p class="small muted" style="margin-top:var(--space-4)">Build the reading. Watch for similar kana, long vowels and small letters.</p><div class="token-area vocabulary-answer-slots ${round.chosen.length?'filled':''}" role="group" aria-label="Your hiragana answer">${vocabularyAnswerSlots(round,limit,prefix)}</div><div class="token-bank vocabulary-tile-bank" aria-label="Hiragana bank">${round.tileBank.map((unit,index)=>`<button class="tile jp ${round.chosen.includes(index)?'selected':''}" lang="ja" data-${prefix}-tile="${index}" ${round.checked||round.chosen.includes(index)?'disabled':''}>${esc(unit)}</button>`).join('')}</div><div class="small muted">${round.chosen.length} / ${limit} units</div>`;
 }
 function rebuildTileControls(round,target,prefix='vocabulary'){
-  return `<div class="card-actions">${button('Clear',`${prefix}Clear`,'ghost')}${button('Undo',`${prefix}Undo`,'ghost',round.chosen.length?'':'disabled')}${button('Check answer',`${prefix}Check`,'primary',rebuildReady(round.chosen.map(i=>round.tileBank[i]).join(''),target)?'':'disabled')}</div><div style="text-align:center;margin-top:var(--space-4)"><button class="scope-link" data-action="${prefix}Reveal">Show answer & mark for review</button></div>`;
+  return `<div class="card-actions">${button('Clear',`${prefix}Clear`,'ghost')}${button('Undo',`${prefix}Undo`,'ghost',round.chosen.length?'':'disabled')}${button('Check answer',`${prefix}Check`,'primary',rebuildReady(round.chosen.map(i=>round.tileBank[i]).join(''),target)?'':'disabled')}</div><div style="text-align:center;margin-top:var(--space-4)"><button class="scope-link" data-action="${prefix}Reveal">Show answer</button></div>`;
 }
 function vocabularyRebuildCard(){
   const w=wordBy(current()),r=state.round,target=vocabularyReading(w),limit=kanaUnits(target).length;
@@ -43,7 +43,7 @@ function vocabularyAction(action){
     const target=vocabularyReading(wordBy(current()));
     if(action==='vocabularyCheck'&&!rebuildReady(vocabularyAnswer(),target))return;
     const ok=action==='vocabularyCheck'&&rebuildCorrect(vocabularyAnswer(),target);
-    r.result=ok;r.revealed=action==='vocabularyReveal';record('vocabularyRebuild',current(),ok);completeRound(ok);
+    r.result=ok;r.revealed=action==='vocabularyReveal';completeRound(ok);
   }else return;
   render();
 }
@@ -62,8 +62,8 @@ function vocabularyTileClick(dataset){
 // Other introduction/reply forms were already outside Vocabulary.
 const DIALOGUE_WORD_IDS=new Set([...DIALOGUES.filter(q=>!q.lesson),...demonstrativeWords].map(item=>item.word));
 const VOCABULARY_CATEGORIES=VOCAB_CATEGORIES;
-const VOCABULARY_WORDS=WORDS;
-const VOCABULARY_WORD_IDS=new Set(VOCABULARY_WORDS.filter(wordGameReady).map(word=>word.id));
+// Word reference and timed retries retain the full graded inventory.
+const REFERENCE_PRACTICE_IDS=new Set(WORDS.filter(wordGameReady).map(word=>word.id));
 
 // Shared vocabulary library and launch point for Recall and Rebuild.
 function vocabularyStudySet(key){if(key.startsWith('category-')){const migrated=migrateCategory(key.slice(9));key=migrated==='all'?'all':'category-'+migrated;}
@@ -71,11 +71,11 @@ function vocabularyStudySet(key){if(key.startsWith('category-')){const migrated=
   if(key==='all'){
     label='All words';description='Study vocabulary from Chapters 1–6.';
   }else if(/^chapter-[1-6]$/.test(key)){
-    const ch=Number(key.slice(-1));section='chapter';words=VOCABULARY_WORDS.filter(w=>inChapter(w,ch));
+    const ch=Number(key.slice(-1));section='chapter';words=textbookWordsFor([String(ch)]);
     label=chapterLabel(ch);description='Review the vocabulary from this chapter.';
   }else{
     const category=VOCABULARY_CATEGORIES.find(c=>key===`category-${c.id}`);if(!category)return null;
-    section='category';words=VOCABULARY_WORDS.filter(w=>vocabularySection(w)===category.id);
+    section='category';words=VOCABULARY_WORDS.filter(w=>w.textbookGroup===category.id);
     label=category.label;description=category.description;
   }
   return {key,section,label,description,ids:words.map(w=>w.id)};
@@ -86,8 +86,7 @@ function openVocabularyContent(key){const s=learningScope('vocabulary');if(/^cha
 function startVocabularyPractice(mode){
   if(!['write','vocabulary-rebuild'].includes(mode))return;
   const set=vocabularyStudySet(state.vocabularyContentKey)||vocabularyStudySet('all');state.vocabularyContentKey=set.key;
-  state[`${wordModePrefix(mode)}Menu`]=set.section;
-  startWordPractice(mode,set.ids,set.label,set.key);
+  if(set.ids.length)vocabStartIndependent(mode==='write'?'recall':'rebuild',set.ids.map(id=>TEXTBOOK_BY_ID.get(id)));
 }
 const VOCAB_VISUALS={
   '1-01':'👋','1-02':'👉','1-03a':'👉','1-03b':'👉','1-04':'🪪','1-05':'🎈','1-06':'🌏',

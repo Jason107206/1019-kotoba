@@ -4,7 +4,7 @@ const app={innerHTML:''},seed={language:'en',contentRevision:'no-fictional-names
 const context=vm.createContext({console,Date,Math,JSON,Number,String,Array,Object,Map,Set,RegExp,document:{querySelector:s=>s==='#app'?app:null,querySelectorAll:()=>[],addEventListener(){}},window:{scrollTo(){}},localStorage:{getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v},setInterval(){},setTimeout(){},clearTimeout(){}});
 const scripts=[...fs.readFileSync('dist/index.html','utf8').matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1]).filter(s=>s!=='pwa.js');for(const name of scripts)vm.runInContext(fs.readFileSync('dist/'+name,'utf8'),context,{filename:name});
 const ev=s=>vm.runInContext(s,context),plain=x=>JSON.parse(JSON.stringify(x));
-assert.deepEqual(plain(ev('progress.activities["demonstratives-wh-words-1-19b"]')),seed.progress.activities['demonstratives-wh-words-1-19b']);assert.equal(ev('progress.words["3-c2b"].wins'),3);assert.equal(ev('progress.best'),17);
+ev('save()');assert.equal('progress' in JSON.parse(storage['kotoba-ch12-v1']),false);
 assert.equal(ev('allDialogueItems().length'),41);assert.equal(ev('new Set(allDialogueItems().map(q=>q.id)).size'),41);assert.equal(ev('allDialogueItems().filter(q=>q.forms).length'),6);
 assert.equal(ev('WORDS.length'),338);assert.equal(ev('CHAPTER_DIALOGUES.some(q=>q.id==="ch3-show")'),true);assert.equal(ev('wordBy("3-c2b").kana'),'みせてください');
 for(const id of ['ch3-show','ch3-buy','ch4-schedule-question','ch3-where-polite','wh-words-1-17b','wh-words-1-19b'])assert.equal(ev(`allDialogueItems().some(q=>q.id==='${id}')`),false);
@@ -58,4 +58,4 @@ assert.equal(ev('state.activity.result'),false);assert.deepEqual(plain(ev('state
 // Aliases still point to the same active canonical record.
 assert.equal(ev('resolveDialogueId("ch3-where-polite")'),'ch3-where');
 assert.ok(!ev('DIALOGUE_ENTRIES.some(q=>REMOVED_DIALOGUE_IDS.has(q.id))'));
-console.log('PASS: all 41 active dialogue entries and six form pairs, exact boundaries, both game modes/languages, duplicate tiles, partial correctness, retries, aliases and progress compatibility.');
+console.log('PASS: all 41 active dialogue entries and six form pairs, exact boundaries, both game modes/languages, duplicate tiles, partial correctness, retries, aliases and legacy progress removal.');

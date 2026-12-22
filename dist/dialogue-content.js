@@ -1,5 +1,5 @@
 'use strict';
-// Dialogue-only views keep the source lesson/vocabulary registries and progress IDs intact.
+// Dialogue-only views keep the source lesson/vocabulary registries and word IDs intact.
 const DIALOGUE_ALIASES=new Map();
 const REMOVED_DIALOGUE_IDS=new Set(['ch3-show','ch3-buy']);
 function dialogueChapters(q){return q.chapters||[...new Set(q.forms?q.forms.flatMap(dialogueChapters):q.ch?[q.ch]:wordChapters(WORDS.find(w=>w.id===q.word)))].sort();}
@@ -116,12 +116,6 @@ function pairedActivityResults(q,reveal){
  const a=state.activity;
  return Object.fromEntries(q.forms.map(form=>[form.role,!reveal&&(isActivityRebuild(a)?activityReadings(form).some(reading=>rebuildCorrect(dialogueFormAnswer(form.role),reading)):a.selections.some(id=>activityReadings(form).some(reading=>rebuildCorrect(a.choices.find(c=>c.id===id).kana,reading))))]));
 }
-function recordDialogueActivity(q){
- const a=state.activity;for(const form of dialogueForms(q)){
-  const prefix=WH_CONVERSATIONS[form.word]?(isActivityRebuild(a)?'wh-tiles':'demonstratives'):a.kind;
-  record('activities',`${prefix}-${form.id}`,q.forms?a.formResults[form.role]:a.result);
- }
-}
 function pairedActivityClick(d){
  const a=state.activity,q=activityCurrent();if(!q?.forms||!d.activityForm)return false;
  const form=q.forms.find(f=>f.role===d.activityForm),part=a.formAnswers[d.activityForm];if(!form||!part||a.checked||!isActivityRebuild(a))return true;
@@ -156,5 +150,5 @@ function pairedDialogueExercise(q,tileMode){
  const quiz2q=state.learningReturn==='quiz2'&&state.quiz2Method==='questions';
  const feedback=quiz2q&&a.feedbackKind?quiz2Notice(a.feedbackKind,a,a.feedbackKind==='wrong'?q.forms.map(form=>`<p><span>${dialogueFormLabel(form)}</span> · <span class="jp" lang="ja">${esc(form.kana)}</span></p>`).join(''):''):a.checked?`<div class="reply-feedback ${a.result?'correct':'wrong'}" role="status">${luluFeedbackArt(a)}<div class="feedback-copy">${questionWordPractice(q)?'':`<p class="lulu-outcome-label">${luluFeedbackLabel(a)}</p>`}<strong>${a.result?'Correct!':'Review both forms'}</strong>${q.forms.map(form=>`<div class="pair-form-feedback ${a.formResults[form.role]?'correct':'wrong'}" data-form-result="${form.role}"><span>${dialogueFormLabel(form)}</span> · <span>${a.formResults[form.role]?'Correct':'Needs correction'}</span>${questionWordPractice(q)&&a.formResults[form.role]?'':`<p class="jp" lang="ja">${esc(form.kana)}</p>`}</div>`).join('')}</div><p class="activity-explanation">${q.forms.map(form=>`${esc(translateText(dialogueFormLabel(form)))}: ${esc(dialogueUsage(form))}`).join('<br>')}</p></div>`:'';
  const controls=a.checked?button('Next '+icon('arrow'),'activityNext','primary'):quiz2q?'':button('Check answer','activityCheck','primary',(tileMode?activityReady(q):a.selections.length===2)?'':'disabled');
- return `<h1 class="sr-only">${tileMode?'Rebuild':'Matching'}</h1><section class="study-wrap conversation-exercise paired-exercise${questionWordPractice(q)?' question-word-exercise':''}"><div class="exercise-body"><p class="exercise-situation">${esc(zh?q.sceneZh:q.scene)}</p><p class="pair-instruction">${tileMode?'Build both the normal and polite forms.':'Select both the normal and polite forms.'}</p>${q.lesson?lessonScene(q):''}<div class="conversation-stage">${conversation}</div>${questionWordStack(q,options,feedback)}<div class="card-actions activity-controls">${controls}</div>${tileMode&&!a.checked?'<div class="activity-reveal"><button class="scope-link" data-action="activityReveal">Show answer & mark for review</button></div>':''}</div></section>`;
+ return `<h1 class="sr-only">${tileMode?'Rebuild':'Matching'}</h1><section class="study-wrap conversation-exercise paired-exercise${questionWordPractice(q)?' question-word-exercise':''}"><div class="exercise-body"><p class="exercise-situation">${esc(zh?q.sceneZh:q.scene)}</p><p class="pair-instruction">${tileMode?'Build both the normal and polite forms.':'Select both the normal and polite forms.'}</p>${q.lesson?lessonScene(q):''}<div class="conversation-stage">${conversation}</div>${questionWordStack(q,options,feedback)}<div class="card-actions activity-controls">${controls}</div>${tileMode&&!a.checked?'<div class="activity-reveal"><button class="scope-link" data-action="activityReveal">Show answer</button></div>':''}</div></section>`;
 }

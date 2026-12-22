@@ -1,26 +1,26 @@
 # Kotoba
 
-A bilingual English/Traditional Chinese Japanese study app with local progress, Lulu illustrations and offline PWA support. It has no runtime network dependencies or account requirement.
+A bilingual English/Traditional Chinese Japanese study app with Lulu illustrations and offline PWA support. It has no runtime network dependencies or account requirement.
 
 ## Learning sections
 
-- **Vocabulary:** learn words, meanings, readings and written forms. Recall, Rebuild, typed Kanji recall and Kanji Writing use the selected chapter/group/topic.
+- **Vocabulary** uses 149 distinct forms from 142 selected textbook rows. Intro covers the classroom words on p. 25. Select one or more lessons and a category for Matching, Rebuild or kanji practice. Both targets and wrong answers come from this bank.
 - **Grammar & Sentences:** Question words, Sentence reordering, Particles & timetables, and Verbs & phrase completion. Topics and assistance levels are separate.
 - **Pictures & Dialogue:** interpret spatial pictures and practise everyday situational expressions. Normal/polite equivalents stay together.
 
-Numbers, Kanji Writing, Timed practice, Mixed practice and Word reference are also available directly. Timed practice retains the 15-minute Chapters 1–2 activity and its 20-point scoring. Mixed practice combines existing skills for 20 points. Word reference contains the complete lexical inventory, while All vocabulary practice excludes unresolved readings.
+Numbers, Kanji Writing, Timed practice, Mixed practice and Word reference are also available directly. Timed practice retains the 15-minute Chapters 1–2 activity and its 20-point scoring. Mixed practice combines existing skills for 20 points. Word reference keeps the original inventory for independent study.
 
 Select **Chapters → content group/task → subgroup/topic → practice method** using wrapping Material filter chips. Select one or more chapters; their content is combined without duplicates, then intersected with the other filters. All chapters is exclusive. The visible selection/action panel reports the actual scope and keeps practice accessible while choosing filters; it scrolls away for reading. Reference pagination does not restrict the practice pool. Language switching, returning from practice and reloading retain selections. Saved single-chapter choices migrate automatically.
 
-There are 338 lexical records, of which 328 are ready for practice, 41 canonical dialogue scenes with 47 forms, and 18 sentence patterns. See the generated [classification audit](reports/learning-navigation.json) for current per-group counts. Counts are validated from effective runtime data, including imports, repairs, aliases and exclusions.
+The original inventory contains 338 lexical records, of which 328 are ready for practice, 41 canonical dialogue scenes with 47 forms, and 18 sentence patterns. See the generated [classification audit](reports/learning-navigation.json) for current per-group counts. Counts are validated from effective runtime data, including imports, repairs, aliases and exclusions.
 
 ## Implementation and content rules
 
-`dist/` is the deployed application. `content-repairs.js` supplies reviewed meanings without changing Japanese/IDs/chapters. `learning-taxonomy.js` defines intentional lexical membership by ID. `learning-navigation.js` defines task homes, canonical scene ownership, scopes and compatibility aliases. Existing datasets remain the permitted Japanese content source.
+`dist/` is the deployed application. `content-repairs.js` supplies reviewed meanings without changing Japanese/IDs/chapters. `learning-taxonomy.js` defines intentional lexical membership by ID. `learning-navigation.js` defines task homes, canonical scene ownership, scopes and compatibility aliases. The separate [Vocab bank](dist/textbook-vocabulary.js) records each source lesson, printed page, section and row. The printed country list supplies p. 29 rows 1–10. Page 81 skips row 40 and includes 関連単語 1 (メキシコ). The six classroom terms on p. 25 and six rows with alternative forms bring the selection to 151 forms before merging repeated 試験 and 宿題. English glosses and the introductory Chinese glosses were supplied for practice. The other Chinese glosses follow the scans. The app shows printed kana and uses hiragana for Rebuild.
 
 Read [learning hierarchy, classification decisions and compatibility](docs/learning-navigation.md). Internal provenance and the previous exercise-format review remain in [developer documentation](docs/exam-practice.md); those technical details are not shown in study views.
 
-Progress and active timed practice use the existing browser localStorage keys. Handwriting is self-assessed, with no automatic recognition. Unicode composition is normalised for grading while small kana, long vowels and duplicate-token counts remain significant.
+Kotoba saves preferences and an unfinished timed quiz in the browser. Scores and missed items are available during the current session. The app removes legacy practice history and completed quiz results from local storage on upgrade. Handwriting is self-assessed, with no automatic recognition. Unicode composition is normalised for grading while small kana, long vowels and duplicate-token counts remain significant.
 
 ## Local preview and checks
 
@@ -67,4 +67,4 @@ See the [design and chapter-selection review](docs/design-selection/README.md) f
 
 The manifest and service worker use relative paths for both project Pages and `dist/` hosting. Open the app online once to cache the release. Updates require explicit activation or closing existing clients; active rounds are not automatically reloaded. Browser installation controls remain available, with no automatic installation prompt.
 
-The `Publish GitHub Pages` workflow verifies and publishes only `dist/` on pushes to `main`. Configure GitHub Actions as the repository’s Pages build source. Lulu assets, accessibility settings, local progress and explicit PWA update behaviour are retained.
+The `Publish GitHub Pages` workflow verifies and publishes only `dist/` on pushes to `main`. Configure GitHub Actions as the repository’s Pages build source. Lulu assets, accessibility settings and explicit PWA update behaviour are retained.

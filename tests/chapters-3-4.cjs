@@ -7,14 +7,13 @@ const app={innerHTML:''},storage={'kotoba-ch12-v1':JSON.stringify(seed)};
 const ctx=vm.createContext({console,Date,Math,JSON,Number,String,Array,Object,Map,Set,RegExp,document:{querySelector:s=>s==='#app'?app:null,querySelectorAll:()=>[],addEventListener(){}},window:{scrollTo(){}},localStorage:{getItem:k=>storage[k]||null,setItem:(k,v)=>storage[k]=v},setInterval(){},setTimeout(){},clearTimeout(){}});
 scripts.forEach(s=>vm.runInContext(fs.readFileSync(`dist/${s}`,'utf8'),ctx,{filename:s}));
 const ev=s=>vm.runInContext(s,ctx),plain=x=>JSON.parse(JSON.stringify(x));
-assert.deepEqual(plain(ev('progress.words["1-09"]')),seed.progress.words['1-09']);
-assert.equal(ev('progress.best'),19);assert.equal(ev('mock.deadline'),seed.mock.deadline);assert.equal(ev('mock.a[0].b'),'が');
-assert.equal(ev('progress.activities["dialogue-choice-meet"].wins'),2);assert.equal(ev('progress.vocabularyRebuild["2-08"].wins'),2);
+assert.equal(ev('mock.deadline'),seed.mock.deadline);assert.equal(ev('mock.a[0].b'),'が');
+ev('save()');const saved=JSON.parse(storage['kotoba-ch12-v1']);assert.equal('progress' in saved,false);assert.deepEqual(saved.mock,seed.mock);assert.equal(saved.language,'en');
 for(const [ch,count,forms] of [[3,36,54],[4,48,62]]){
  const rows=plain(ev(`CHAPTER_SOURCE_ROWS[${ch}]`));
  assert.deepEqual([...new Set(rows.filter(r=>/^\d/.test(r.row)).map(r=>parseInt(r.row,10)))].sort((a,b)=>a-b),Array.from({length:count},(_,i)=>i+1));
- assert.equal(rows.length,forms);assert.equal(ev(`vocabularyStudySet('chapter-${ch}').ids.length`),forms);
- assert.equal(ev(`CHAPTER_SOURCE_ROWS[${ch}].every(r=>inChapter(wordBy(r.word),${ch})&&VOCABULARY_WORD_IDS.has(r.word))`),true);
+ assert.equal(rows.length,forms);assert.equal(ev(`vocabularyStudySet('chapter-${ch}').ids.length`),ch===3?29:12);
+ assert.equal(ev(`CHAPTER_SOURCE_ROWS[${ch}].every(r=>inChapter(wordBy(r.word),${ch})&&REFERENCE_PRACTICE_IDS.has(r.word))`),true);
  for(const mode of ['write','vocabulary-rebuild','kanji-writing']){
   ev(`startWordSet('${mode}','chapter-${ch}')`);
   assert.equal(ev(`state.round.ids.every(id=>inChapter(wordBy(id),${ch}))`),true);
@@ -25,7 +24,7 @@ for(const [ch,count,forms] of [[3,36,54],[4,48,62]]){
 }
 assert.equal(ev('WORDS.filter(w=>w.kana==="そちら").length'),1);
 assert.deepEqual(plain(ev('wordChapters(wordBy("3-06"))')),[3,4]);
-assert.equal(ev('new Set(vocabularyStudySet("all").ids).size'),338);
+assert.equal(ev('new Set(vocabularyStudySet("all").ids).size'),149);
 assert.equal(ev('WORDS.filter(w=>w.kana==="おととい").length'),1);assert.equal(ev('WORDS.filter(w=>w.kana==="きのう").length'),1);
 assert.equal(ev('wordBy("4-28").c'),'X');assert.equal(ev('wordBy("4-r2").jp'),'ペキン');
 assert.equal(ev('wordBy("3-16a").jp'),'トイレ');assert.equal(ev('wordBy("3-16b").c'),'お手洗い');
@@ -53,7 +52,7 @@ const phoneReadings=plain(ev('CHAPTER_DIALOGUES.find(q=>q.id==="ch4-phone-answer
 assert.ok(phoneReadings.includes('ごにななごのにななにご'));
 // The timed assessment keeps its original distribution and all old IDs.
 for(let i=0;i<10;i++){ev('startMock()');assert.equal(ev('mock.a.every(q=>wordBy(q.id).ch<=2)&&mock.b.every(q=>sentenceBy(q.id).ch<=2)'),true);}
-console.log('PASS: Chapters 3–4 complete source rows, variants, shared membership, exact readings, scoped word modes, numeric scenes, and legacy progress/timed-practice compatibility.');
+console.log('PASS: Chapters 3–4 complete source rows, variants, shared membership, exact readings, scoped word modes, numeric scenes, and legacy progress removal and active timed-practice compatibility.');
 
 assert.equal(ev('allDialogueItems().length'),41);
 assert.equal(ev('new Set(allDialogueItems().map(q=>q.id)).size'),41);

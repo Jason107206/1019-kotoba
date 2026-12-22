@@ -1,6 +1,6 @@
 'use strict';
 // Audited against printed pp.48–57 and 60–69 of the supplied scans.
-// Keep legacy IDs/ch intact: progress and the Chapter 1–2 mock depend on them.
+// Keep legacy IDs/ch intact: the Chapter 1–2 mock depends on them.
 const CHAPTERS=[1,2,3,4,5,6];
 const CHAPTER_PAGES={1:'28–37',2:'38–47',3:'48–57',4:'60–69'};
 const wordChapters=w=>w.chapters||[w.ch];
