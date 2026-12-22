@@ -61,12 +61,12 @@ function vocabularyTileClick(dataset){
 // Keep every word taught by a Dialogue scene in Dialogue, including its WH-words.
 // Other introduction/reply forms were already outside Vocabulary.
 const DIALOGUE_WORD_IDS=new Set([...DIALOGUES.filter(q=>!q.lesson),...demonstrativeWords].map(item=>item.word));
-const VOCABULARY_CATEGORIES=VOCAB_CATEGORIES;
+const VOCABULARY_CATEGORIES=TEXTBOOK_GROUPS;
 // Word reference and timed retries retain the full graded inventory.
 const REFERENCE_PRACTICE_IDS=new Set(WORDS.filter(wordGameReady).map(word=>word.id));
 
 // Shared vocabulary library and launch point for Recall and Rebuild.
-function vocabularyStudySet(key){if(key.startsWith('category-')){const migrated=migrateCategory(key.slice(9));key=migrated==='all'?'all':'category-'+migrated;}
+function vocabularyStudySet(key){
   let words=VOCABULARY_WORDS,label,description,section='main';
   if(key==='all'){
     label='All words';description='Study vocabulary from Chapters 1–6.';
@@ -76,12 +76,12 @@ function vocabularyStudySet(key){if(key.startsWith('category-')){const migrated=
   }else{
     const category=VOCABULARY_CATEGORIES.find(c=>key===`category-${c.id}`);if(!category)return null;
     section='category';words=VOCABULARY_WORDS.filter(w=>w.textbookGroup===category.id);
-    label=category.label;description=category.description;
+    label=category.en;description='Review words in this category.';
   }
   return {key,section,label,description,ids:words.map(w=>w.id)};
 }
 function vocabularyMenu(){return vocabularyContent();}
-function openVocabularyContent(key){const s=learningScope('vocabulary');if(/^chapter-[1-6]$/.test(key))s.chapter=key.slice(-1);else if(key.startsWith('category-')){s.group=migrateCategory(key.slice(9));s.notice=['source-vocabulary','source-expressions'].includes(key.slice(9));s.topic='all';}else {s.chapter='all';s.group='all';s.topic='all';}s.page=0;state.vocabularyContentKey=key;navigate('vocabulary-content');}
+function openVocabularyContent(key){const s=learningScope('vocabulary');if(/^chapter-[1-6]$/.test(key))s.chapter=key.slice(-1);else if(key.startsWith('category-')){s.group=normalizeTextbookGroups(key.slice(9));s.notice=['source-vocabulary','source-expressions'].includes(key.slice(9));s.topic='all';}else {s.chapter='all';s.group=['all'];s.topic='all';}s.page=0;state.vocabularyContentKey=key;navigate('vocabulary-content');}
 
 function startVocabularyPractice(mode){
   if(!['write','vocabulary-rebuild'].includes(mode))return;
@@ -130,6 +130,6 @@ function legacyVocabularyContent(){
   state.vocabularyContentKey=set.key;
   const mode=set.section==='main'?'all':set.section;
   const chips=(entries,attribute,selected)=>entries.map(([key,label])=>`<button class="dialogue-chip${key===selected?' selected':''}" data-${attribute}="${key}" aria-pressed="${key===selected}">${esc(label)}</button>`).join('');
-  const filters=mode==='category'?VOCABULARY_CATEGORIES.map(c=>[`category-${c.id}`,c.label]):CHAPTERS.map(ch=>[`chapter-${ch}`,chapterLabel(ch)]);
+  const filters=mode==='category'?VOCABULARY_CATEGORIES.map(c=>[`category-${c.id}`,c.en]):CHAPTERS.map(ch=>[`chapter-${ch}`,chapterLabel(ch)]);
   return `<div class="study-wrap vocabulary-selector"><div class="dialogue-chip-row vocabulary-mode-row" role="group" aria-label="Vocabulary selection">${chips([['all','All words'],['category','By category'],['chapter','By chapter']],'vocabulary-browse',mode)}</div>${mode==='all'?'':`<div class="field-label vocabulary-filter-label" id="vocabulary-filter-label">${mode==='category'?'Category':'Chapter'}</div><div class="dialogue-chip-row vocabulary-filter-row" data-chip-group="${mode}" role="group" aria-labelledby="vocabulary-filter-label">${chips(filters,'vocabulary-set',set.key)}</div>`}<div class="dialogue-intro"><h1>${esc(set.label)}</h1><p>${esc(set.description)}</p></div><div class="dialogue-guide-actions"><button class="button soft" data-vocabulary-practice="vocabulary-rebuild">Rebuild ${icon('arrow')}</button><button class="button primary" data-vocabulary-practice="write">Recall ${icon('arrow')}</button></div></div><div class="study-wrap dialogue-content vocabulary-content"><div class="guide-cards">${set.ids.map(id=>{const word=wordBy(id),spelling=hasKanji(word)?word.c:word.jp;return `<article class="paper guide-card vocabulary-guide-card" data-vocabulary-guide="${word.id}">${vocabularyVisual(word,true)}<span class="eyebrow muted">${sourceTag(word)}</span><h2 class="jp" lang="ja">${esc(spelling)}</h2>${spelling!==word.kana?`<p class="jp vocabulary-reading" lang="ja">${esc(word.kana)}</p>`:''}<p class="guide-meaning">${esc(word.zh)} · ${esc(word.en)}</p>${word.reviewIssues?.length?`<p class="small muted">${esc(translateText('Meaning or reading needs review'))}</p>`:''}${word.note?`<p class="small muted">${esc(word.note)}</p>`:''}</article>`;}).join('')}</div></div>`;
 }

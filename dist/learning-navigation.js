@@ -20,10 +20,23 @@ for(const [topic,ids] of Object.entries(SCENE_GROUPS))for(const id of ids)SCENE_
 if(DIALOGUE_ENTRIES.some(q=>!SCENE_META.has(q.id)))throw Error('Unclassified active scene');
 const SCENE_TOPICS={standalone:['Standalone object words','獨立物件指示詞'],modifiers:['Words before nouns','名詞前的指示詞'],location:['Location expressions','位置表達'],multiple:['Conversations with multiple blanks','多空格對話'],meeting:['Meeting people & introductions','認識他人與自我介紹'],attention:['Getting attention & making requests','引起注意與請求'],offering:['Offering & customer service','提供物品與顧客服務'],thanks:['Thanks & responses','感謝與回應'],reactions:['Replies & reactions','回答與反應'],people:['People & age','人物與年齡'],objects:['Objects & ownership','物件與所屬'],places:['Places & affiliation','場所與所屬'],time:['Time & weekdays','時間與星期'],numbers:['Numbers & prices','數字與價格']};
 const nL=(en,zh)=>state.language==='zh-Hant'?zh:en;
+function normalizeTextbookGroups(value,available=TEXTBOOK_GROUPS.map(g=>g.id)){
+ const input=Array.isArray(value)?value:[value??'all'];
+ if(input.includes('all'))return ['all'];
+ const chosen=new Set(input.filter(id=>available.includes(id)));
+ const groups=available.filter(id=>chosen.has(id));
+ return groups.length?groups:['all'];
+}
+function toggleTextbookGroup(value,id,available){
+ const current=normalizeTextbookGroups(value,available);
+ if(id==='all')return ['all'];
+ if(!available.includes(id))return current;
+ return normalizeTextbookGroups(current.includes('all')?[id]:current.includes(id)?current.filter(g=>g!==id):[...current,id],available);
+}
 function learningScope(key){
  state.learningScopes||={};
  if(!state.learningScopes[key])state.learningScopes[key]={chapter:'all',group:'all',topic:'all',page:0,search:''};
- const s=state.learningScopes[key];s.chapter=normalizeChapters(s.chapter,key==='vocabulary'?TEXTBOOK_CHAPTERS:CHAPTERS);if(['source-vocabulary','source-expressions'].includes(s.group))s.notice=true;s.group=migrateCategory(s.group||'all');s.topic||='all';
+ const s=state.learningScopes[key];s.chapter=normalizeChapters(s.chapter,key==='vocabulary'?TEXTBOOK_CHAPTERS:CHAPTERS);if(key==='vocabulary')s.group=normalizeTextbookGroups(s.group);else {if(['source-vocabulary','source-expressions'].includes(s.group))s.notice=true;s.group=migrateCategory(s.group||'all');}s.topic||='all';
  // Clear saved search and topic filters because vocabulary no longer shows those controls.
  if(key==='vocabulary'){
   s.search='';
@@ -32,7 +45,7 @@ function learningScope(key){
  return s;
 }
 function matchesChapter(item,ch){return matchesChapters(item,ch);}
-function scopedWords(key='vocabulary',ready=false){const s=learningScope(key);if(key==='vocabulary')return textbookWordsFor(s.chapter).filter(w=>(!ready||wordGameReady(w))&&(s.group==='all'||w.textbookGroup===s.group));return WORDS.filter(w=>(!ready||wordGameReady(w))&&(key!=='handwriting'||hasKanji(w))&&matchesChapter(w,s.chapter)&&(s.group==='all'||WORD_CLASSIFICATION.get(w.id).group===s.group)&&(s.topic==='all'||WORD_CLASSIFICATION.get(w.id).subgroup===s.topic)&&lexicalMatchesSearch(w,s));}
+function scopedWords(key='vocabulary',ready=false){const s=learningScope(key);if(key==='vocabulary')return textbookWordsFor(s.chapter).filter(w=>(!ready||wordGameReady(w))&&(s.group.includes('all')||s.group.includes(w.textbookGroup)));return WORDS.filter(w=>(!ready||wordGameReady(w))&&(key!=='handwriting'||hasKanji(w))&&matchesChapter(w,s.chapter)&&(s.group==='all'||WORD_CLASSIFICATION.get(w.id).group===s.group)&&(s.topic==='all'||WORD_CLASSIFICATION.get(w.id).subgroup===s.topic)&&lexicalMatchesSearch(w,s));}
 function sceneList(home,scope){return DIALOGUE_ENTRIES.filter(q=>SCENE_META.get(q.id).home===home&&matchesChapter(q,scope.chapter)&&(scope.topic==='all'||SCENE_META.get(q.id).topic===scope.topic));}
 function exerciseChapters(q){return [...new Set(q.sourceRefs.flatMap(ref=>{const record=(ref.dataset==='sentences'?SENTENCES:ref.dataset==='dialogues'?dialogueSources:ref.dataset==='numbers'?NUMBER_QUESTIONS:WORDS).find(r=>r.id===ref.id);return record?.chapters||[record?.ch];}).filter(Boolean))];}
 function exerciseFamily(q){const ref=q.sourceRefs.find(r=>r.dataset==='sentences');return ref?FAMILY_BY_PATTERN.get(sentenceBy(ref.id)?.pattern):null;}
@@ -45,8 +58,10 @@ function pictureExercises(scope=learningScope('pictures')){return EXAM_BANK.filt
 function pictureScenes(scope=learningScope('pictures')){return DIALOGUE_ENTRIES.filter(q=>['pictures','situations'].includes(SCENE_META.get(q.id).home)&&(scope.group==='all'||SCENE_META.get(q.id).home===scope.group)&&matchesChapter(q,scope.chapter)&&(scope.topic==='all'||SCENE_META.get(q.id).topic===scope.topic));}
 function scopeOptions(key){const s=learningScope(key),all=[['all',nL('All groups','全部組別')]];let groups,topics=[];
  if(key==='vocabulary'){
-  const available=new Set(textbookWordsFor(s.chapter).filter(wordGameReady).map(w=>w.textbookGroup));
-  return {groups:all.concat(LEARNING_TAXONOMY.filter(g=>available.has(g.id)).map(g=>[g.id,nL(g.label,g.zh)])),topics:[['all',nL('All topics','全部主題')]]};
+  const words=textbookWordsFor(s.chapter).filter(wordGameReady);
+  const counts=new Map([['all',words.length]]);
+  for(const {textbookGroup:id} of words)counts.set(id,(counts.get(id)||0)+1);
+  return {counts,groups:all.concat(TEXTBOOK_GROUPS.filter(g=>counts.has(g.id)).map(g=>[g.id,nL(g.en,g.zh)])),topics:[['all',nL('All topics','全部主題')]]};
  }
  if(['reference','handwriting'].includes(key)){
   groups=LEARNING_TAXONOMY.filter(g=>WORDS.some(w=>g.ids.includes(w.id)&&matchesChapter(w,s.chapter)&&(key==='reference'||wordGameReady(w))&&(key!=='handwriting'||hasKanji(w))&&lexicalMatchesSearch(w,s))).map(g=>[g.id,nL(g.label,g.zh)]);
@@ -71,7 +86,7 @@ function learningChapters(key){
  const chapters=key==='grammar'?[...grammarExercises(all).flatMap(exerciseChapters),...grammarScenes(all).flatMap(q=>q.chapters)]:key==='pictures'?[...pictureScenes(all).flatMap(q=>q.chapters),...pictureExercises(all).flatMap(exerciseChapters)]:WORDS.filter(w=>(key==='reference'||wordGameReady(w))&&(key!=='handwriting'||hasKanji(w))).flatMap(w=>w.chapters||[w.ch]);
  const available=CHAPTERS.filter(ch=>chapters.includes(ch));learningChapterCache.set(key,available);return available;
 }
-function normalizeLearningScope(key){const s=learningScope(key);s.chapter=normalizeChapters(s.chapter,learningChapters(key));let o=scopeOptions(key);if(!o.groups.some(([id])=>id===s.group)){s.group='all';s.topic='all';if(key!=='vocabulary')o=scopeOptions(key);}if(!o.topics.some(([id])=>id===s.topic))s.topic='all';return s;}
+function normalizeLearningScope(key){const s=learningScope(key);s.chapter=normalizeChapters(s.chapter,learningChapters(key));let o=scopeOptions(key);if(key==='vocabulary')s.group=normalizeTextbookGroups(s.group,o.groups.slice(1).map(([id])=>id));else if(!o.groups.some(([id])=>id===s.group)){s.group='all';s.topic='all';o=scopeOptions(key);}if(!o.topics.some(([id])=>id===s.topic))s.topic='all';return s;}
 function selectionControls(key){const s=normalizeLearningScope(key),options=scopeOptions(key);return `<div class="learning-filters" data-scope="${key}">${filterChips('learning',key,'chapter',nL('Chapters','課次'),chapterChipOptions(learningChapters(key)),s.chapter,true)}${selectControl(key,'group',key==='grammar'?nL('Task','作答任務'):nL('Content group','內容組別'),options.groups,s.group)}${options.topics.length>1?selectControl(key,'topic',nL('Subgroup / topic','小組／主題'),options.topics,s.topic):''}</div>`;}
 function selectControl(key,field,label,options,value){return filterChips('learning',key,field,label,options,value);}
 function selectionSummary(key,count,unit=nL('playable words','可練習詞條')){const s=learningScope(key),o=scopeOptions(key),labels=[chaptersLabel(s.chapter),o.groups.find(([id])=>id===s.group)?.[1]||nL('All groups','全部組別')];if(s.topic!=='all')labels.push(o.topics.find(([id])=>id===s.topic)?.[1]);if(s.search)labels.push(nL('Search','搜尋')+': '+s.search);return `<p class="selection-summary" role="status"><span>${labels.filter(Boolean).map(esc).join(' · ')}</span><strong>${count} ${unit}</strong></p>`;}
@@ -97,8 +112,9 @@ function listPage(items,scope,renderItem,size=12){if(!items.length)return `<div 
 function standaloneVocabulary(){
  const s=normalizeLearningScope('vocabulary');
  const words=scopedWords('vocabulary',true);
- const categories=scopeOptions('vocabulary').groups;
- const chips=categories.map(([id,label])=>`<button type="button" class="filter-chip quiz2-category" id="chip-learning-vocabulary-group-${esc(id)}" data-filter-chip="learning" data-chip-scope="vocabulary" data-chip-field="group" data-chip-value="${esc(id)}" aria-pressed="${s.group===id}" tabindex="${s.group===id?0:-1}">${s.group===id?quiz2CheckIcon():''}${esc(label)}</button>`).join('');
+ const {groups:categories,counts}=scopeOptions('vocabulary');
+ const firstCategory=categories.find(([id])=>s.group.includes(id))?.[0];
+ const chips=categories.map(([id,label])=>`<button type="button" class="filter-chip quiz2-category" id="chip-learning-vocabulary-group-${esc(id)}" data-filter-chip="learning" data-chip-scope="vocabulary" data-chip-field="group" data-chip-value="${esc(id)}" aria-pressed="${s.group.includes(id)}" tabindex="${id===firstCategory?0:-1}">${s.group.includes(id)?quiz2CheckIcon():''}${esc(label)} (${counts.get(id)})</button>`).join('');
  const off=!words.length,kanji=words.some(w=>vocabEligibleKanji(w).length);
  const button=(method,en,zh,tone='')=>`<button type="button" class="button${tone?' '+tone:''}" data-learning-start="${method}" data-scope="vocabulary" ${off?'disabled':''}>${nL(en,zh)}</button>`;
  const cards=words.map(w=>quiz2Card([w],w=>{
@@ -107,7 +123,7 @@ function standaloneVocabulary(){
   const note=learningWordNote(w);
   return `<div class="quiz2-form"><p class="quiz2-head"><span class="quiz2-kana jp" lang="ja">${esc(kana)}</span>${distinct?`<span class="quiz2-sep" aria-hidden="true"> • </span><span class="quiz2-kanji jp" lang="ja">${esc(form)}</span>`:''}</p><p class="quiz2-meaning">${esc(nL(w.en,w.zh))}</p>${note?`<p class="small quiz2-note">${esc(note)}</p>`:''}</div>`;
  })).join('');
- const categoryName=categories.find(([id])=>id===s.group)[1];
+ const categoryName=s.group.includes('all')?categories[0][1]:categories.filter(([id])=>s.group.includes(id)).map(([,label])=>label).join(' · ');
  const previewTitle=`<h2 class="quiz2-preview-title">
   ${esc(categoryName)}
   <span class="quiz2-count" role="status">
