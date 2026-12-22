@@ -800,8 +800,7 @@ Object.assign(ZH_HANT, {
   'Chapters 1–2 · 15 minutes · 20 points': '第 1–2 課 · 15 分鐘 · 20 分',
   '20 points': '20 分',
   'Resume timed practice': '繼續計時練習',
-  'Back to Quiz 2 Revision': '返回測驗二溫習',
-  'Quiz 2 Recall': '測驗二回想'
+  'Back to Quiz 2 Revision': '返回測驗二溫習'
 });
 
 Object.assign(ZH_HANT, {

@@ -117,7 +117,7 @@ function quiz2CombinedRows(groupIds){
  for(const row of groupIds.flatMap(id=>quiz2Rows(id))){const fresh=row.filter(w=>!seen.has(w.id));fresh.forEach(w=>seen.add(w.id));if(fresh.length)rows.push(fresh);}
  return rows;
 }
-function quiz2Mode(){const method=state.quiz2Method==='rebuild'||state.quiz2Method==='recall'?'vocab':state.quiz2Method;return ['vocab','questions','particles'].includes(method)?method:'vocab';}
+function quiz2Mode(){return ['questions','particles'].includes(state.quiz2Method)?state.quiz2Method:'vocab';}
 function quiz2CategoryOptions(method=quiz2Mode()){
  if(method==='questions'){
   const group=LEARNING_TAXONOMY.find(item=>item.id==='questions');
@@ -130,11 +130,11 @@ function quiz2CategoryOptions(method=quiz2Mode()){
 function quiz2NormalizeCategories(){
  const stored=state.quiz2Categories&&typeof state.quiz2Categories==='object'?state.quiz2Categories:{};
  const next={};
- for(const method of ['vocab','rebuild','recall','questions','particles']){
+ for(const method of ['vocab','rebuild','questions','particles']){
   const available=quiz2CategoryOptions(method).map(item=>item[0]);
   let selected=Array.isArray(stored[method])?stored[method].map(String):null;
   if(!selected){
-   if(method==='vocab'||method==='rebuild'||method==='recall')selected=available.includes(state.quiz2Group)?[state.quiz2Group]:method==='vocab'?available.slice(0,1):[...available];
+   if(method==='vocab'||method==='rebuild')selected=available.includes(state.quiz2Group)?[state.quiz2Group]:method==='vocab'?available.slice(0,1):[...available];
    else if(method==='particles'){const chapters=normalizeChapters(state.quiz2Chapter,['3','4']);selected=chapters.includes('all')?[...available]:chapters;}
    else selected=[...available];
   }
@@ -167,7 +167,6 @@ function quiz2PracticeCount(method=quiz2Mode()){
  const selected=quiz2Selected(method);if(!selected.length)return 0;
  if(method==='questions')return quiz2QuestionScenesFor(selected).length||quiz2QuestionRows(selected).length;
  if(method==='particles')return particlePool().length;
- if(method==='recall')return new Set(quiz2CombinedRows(selected).flat().map(w=>w.id)).size;
  return quiz2CombinedRows(selected).length;
 }
 function quiz2CheckIcon(){return `<svg class="quiz2-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9.55 17.6 4.4 12.45l1.4-1.4 3.75 3.75 8.65-8.65 1.4 1.4z"/></svg>`;}
@@ -189,7 +188,7 @@ function quiz2VocabWords(){const id=quiz2Selected('vocab')[0];return id?quiz2Row
 function quiz2VocabActions(){
  const words=quiz2VocabWords(),kanji=words.some(w=>vocabEligibleKanji(w).length),off=words.length?'':'disabled';
  const button=(kind,en,zh,tone='')=>`<button type="button" class="button${tone?` ${tone}`:''}" data-quiz2="${kind}" ${off}>${nL(en,zh)}</button>`;
- return `<div class="card-actions quiz2-start quiz2-mode-menu" role="group" aria-label="${esc(nL('Practice method','練習方式'))}">${button('adaptive','Adaptive revision','自適應溫習','primary')}${button('matching','Matching','配對')}${kanji?button('kanji','Choose the correct kanji','選擇正確漢字'):''}${button('rebuild','Rebuild','重組')}${button('recall','Recall','回想')}</div>`;
+ return `<div class="card-actions quiz2-start quiz2-mode-menu" role="group" aria-label="${esc(nL('Practice method','練習方式'))}">${button('matching','Matching','配對','primary')}${kanji?button('kanji','Choose the correct kanji','選擇正確漢字'):''}${button('rebuild','Rebuild','重組')}</div>`;
 }
 function quiz2GroupMeta(id){return QUIZ2_GROUPS.find(group=>group[0]===id)||QUIZ2_GROUPS[0];}
 function quiz2GroupsLive(){return QUIZ2_GROUPS.filter(([id])=>quiz2Rows(id).length);}
@@ -254,16 +253,10 @@ function startQuiz2Rebuild(){
  state.round={mode:'quiz2-rebuild',group:ids[0],groups:ids,items,total:items.length,done:0,index:0,correct:0,missed:[],hold:false,skipNote:false,checked:false,result:false,chosen:[],tileBank:[],tries:0};
  prepareQuiz2Rebuild();state.view='quiz2-rebuild';save();render();window.scrollTo({top:0,behavior:'auto'});
 }
-function startQuiz2Recall(){
- const ids=[...new Set(quiz2CombinedRows(quiz2Selected('recall')).flat().map(w=>w.id))];if(!ids.length)return;
- state.quiz2Method='recall';state.learningReturn='quiz2';
- startWordPractice('write',ids,nL('Quiz 2 Recall','測驗二回想'));
-}
 function startQuiz2(method){
- method=['rebuild','recall','questions','particles'].includes(method)?method:state.quiz2Method||'rebuild';
+ if(!['rebuild','questions','particles'].includes(method))return;
  state.quiz2Method=method;state.learningReturn='quiz2';
  if(method==='rebuild'){startQuiz2Rebuild();return;}
- if(method==='recall'){startQuiz2Recall();return;}
  if(method==='questions'){
   const selected=quiz2Selected('questions'),ids=quiz2QuestionScenesFor(selected).map(q=>q.id);
   if(ids.length){save();startActivity('dialogue-choice',ids,null,{ids,learningHome:'quiz2'});return;}
@@ -373,14 +366,6 @@ function quiz2Check(){const r=state.round;if(!r||r.final||r.mode!=='particle')re
  if(r.final&&r.index===r.ids.length-1&&!r.requeue)luluPrepareSummary(r,r.correct,r.ids.length);render();
 }
 function quiz2ParticleAdvance(){const r=state.round;if(!r?.final)return;if(r.requeue){const id=r.ids[r.index];r.ids.splice(r.index,1);r.ids.push(id);if(r.index>=r.ids.length)r.index=0;r.requeue=false;prepareParticle();render();return;}r.index++;prepareParticle();render();}
-function quiz2RecallMissing(word,round){if(!String(round.b||'').trim())return true;return word.c!=='X'&&!String(round.c||'').trim();}
-function quiz2RecallSubmit(){const r=state.round,w=wordBy(current());if(!r||r.final||!w)return;const missing=quiz2RecallMissing(w,r),result=gradeWord(w,r.b,r.c,true),ok=!missing&&result.score===1;r.attempts=(r.attempts||0)+1;r.result=result;
- if(ok){r.final=true;r.checked=true;r.feedbackKind='correct';r.correct++;record('words',w.id,true);luluCommitFeedback(r,{key:w.id+':correct',correct:1});}
- else if(missing||r.attempts>1){r.final=true;r.checked=true;r.feedbackKind='wrong';if(!r.missed.includes(w.id))r.missed.push(w.id);if(missing&&!(r.reviewed||[]).includes(w.id)){r.reviewed=r.reviewed||[];r.reviewed.push(w.id);r.requeue=true;}record('words',w.id,false);luluCommitFeedback(r,{key:w.id+':wrong',correct:0});}
- else{r.final=false;r.checked=false;r.feedbackKind='retry';luluCommitFeedback(r,{key:w.id+':retry',correct:0});}
- render();
-}
-function quiz2RecallAdvance(){const r=state.round;if(!r?.final)return;if(r.requeue){const id=r.ids[r.index];r.ids.splice(r.index,1);r.ids.push(id);if(r.index>=r.ids.length)r.index=0;r.requeue=false;}else r.index++;prepareQuestion();r.attempts=0;r.final=false;r.feedbackKind=null;render();}
 function quiz2ActivitySubmit(){const a=state.activity,q=activityCurrent();if(!a||a.final||!q||a.questionId&&a.questionId!==q.id)return;
  const paired=!!q.forms;
  const complete=paired?a.selections?.length===q.forms.length:!!a.selected;
@@ -397,9 +382,17 @@ document.addEventListener('click',event=>{
  const t=event.target.closest('[data-quiz2]');if(!t||t.disabled)return;
  event.stopPropagation();event.preventDefault();
  const kind=t.dataset.quiz2,r=state.round;
- if(kind==='method'){const method=t.dataset.quiz2Method;if(!['vocab','rebuild','recall','questions','particles'].includes(method))return;state.quiz2Method=method;save();render();const chip=document.querySelector(`[data-quiz2-method="${method}"]`);if(chip){focusFilterChip(chip);chip.focus({preventScroll:true});revealFilterChip(chip);}return;}
+ if(kind==='method'){const method=t.dataset.quiz2Method;if(!['vocab','questions','particles'].includes(method))return;state.quiz2Method=method;save();render();const chip=document.querySelector(`[data-quiz2-method="${method}"]`);if(chip){focusFilterChip(chip);chip.focus({preventScroll:true});revealFilterChip(chip);}return;}
  if(kind==='category'){quiz2ToggleCategory(t.dataset.quiz2Category);save();render();const chip=document.querySelector(`[data-quiz2-category="${t.dataset.quiz2Category}"]`);if(chip){focusFilterChip(chip);chip.focus({preventScroll:true});revealFilterChip(chip);}return;}
- if(kind==='start'){startQuiz2(state.quiz2Method||'questions');return;} if(['adaptive','matching','kanji','rebuild','recall'].includes(kind)&&quiz2Mode()==='vocab'){const words=quiz2VocabWords();if(!words.length)return;state.quiz2Method='vocab';state.learningReturn='quiz2';if(kind==='adaptive')vocabStartAdaptive(words,'quiz2');else if(kind==='matching')vocabStartIndependent('match',words,'quiz2');else if(kind==='kanji')vocabStartIndependent('kanji',words.filter(w=>vocabEligibleKanji(w).length),'quiz2');else vocabStartIndependent(kind,words,'quiz2');return;}
+ if(kind==='start'){startQuiz2(state.quiz2Method);return;}
+ if(['matching','kanji','rebuild'].includes(kind)&&quiz2Mode()==='vocab'){
+  const words=quiz2VocabWords();if(!words.length)return;
+  state.quiz2Method='vocab';
+  if(kind==='matching')vocabStartIndependent('match',words,'quiz2');
+  else if(kind==='kanji')vocabStartIndependent('kanji',words.filter(w=>vocabEligibleKanji(w).length),'quiz2');
+  else vocabStartIndependent('rebuild',words,'quiz2');
+  return;
+ }
  if(kind==='retry'&&r?.mode==='particle'){startParticle(r.missed);return;}
  if(['tile','return','clear'].includes(kind)&&r?.mode==='quiz2-rebuild'){quiz2RebuildEdit(kind,Number(t.dataset.quiz2Index));return;}
  if(kind==='blank'&&r&&!r.checked){r.active=Number(t.dataset.quiz2Index);render();return;}

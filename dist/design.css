@@ -94,10 +94,7 @@ h2{font-size:22px;line-height:1.35}h3{font-size:18px}
 .filter-chip.quiz2-done{border-color:var(--md-primary)}
 .quiz2-done-label{margin:4px 0 0}
 .question-word-exercise .activity-controls{justify-content:center}
-.question-word-exercise .activity-controls .button,.quiz2-recall .card-actions .button{flex:0 1 auto}
-.quiz2-recall{background:none;border:0;box-shadow:none;padding:0}
-.quiz2-recall .answer-grid:has(> :only-child){grid-template-columns:minmax(0,1fr)}
-.quiz2-recall-result .feedback{margin-top:16px}
+.question-word-exercise .activity-controls .button{flex:0 1 auto}
 .quiz2-rebuild .quiz2-prompt{margin:8px 0 4px;font-size:32px;line-height:1.35;overflow-wrap:anywhere}
 .quiz2-rebuild .quiz2-gloss{margin:0;color:var(--md-on-surface-variant)}
 .quiz2-rebuild .token-area{margin-top:16px}
@@ -139,14 +136,14 @@ h2{font-size:22px;line-height:1.35}h3{font-size:18px}
 .unlock-dialog .unlock-error{margin:8px 0 0;color:var(--md-error);font-size:14px}
 .unlock-dialog .unlock-actions{justify-content:flex-end;margin-top:16px}
 
-.quiz2-rebuild .card-actions,.particle-exercise .card-actions,.quiz2-recall .card-actions,.question-word-exercise .activity-controls{justify-content:center}
-.quiz2-rebuild .card-actions .button.primary,.particle-exercise .card-actions .button.primary,.quiz2-recall .card-actions .button.primary,.question-word-exercise .activity-controls .button.primary{width:min(100%,320px)}
-@media(max-width:599px){.quiz2-rebuild .card-actions .button.primary,.particle-exercise .card-actions .button.primary,.quiz2-recall .card-actions .button.primary,.question-word-exercise .activity-controls .button.primary{width:100%}}
+.quiz2-rebuild .card-actions,.particle-exercise .card-actions,.question-word-exercise .activity-controls{justify-content:center}
+.quiz2-rebuild .card-actions .button.primary,.particle-exercise .card-actions .button.primary,.question-word-exercise .activity-controls .button.primary{width:min(100%,320px)}
+@media(max-width:599px){.quiz2-rebuild .card-actions .button.primary,.particle-exercise .card-actions .button.primary,.question-word-exercise .activity-controls .button.primary{width:100%}}
 
-.quiz2-recall .vocabulary-visual,.paper .vocabulary-visual{width:160px;height:160px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
-.quiz2-recall .vocabulary-visual>svg,.paper .vocabulary-visual>svg,.quiz2-recall .lulu-art>svg,.paper .lulu-art>svg{width:100%;height:100%;max-width:160px;max-height:160px;object-fit:contain}
-.quiz2-recall .lulu-action-visual,.paper .lulu-action-visual{height:160px}
-.quiz2-recall .lulu-action-visual>.lulu-art,.paper .lulu-action-visual>.lulu-art{height:160px;max-width:160px}
+.paper .vocabulary-visual{width:160px;height:160px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.paper .vocabulary-visual>svg,.paper .lulu-art>svg{width:100%;height:100%;max-width:160px;max-height:160px;object-fit:contain}
+.paper .lulu-action-visual{height:160px}
+.paper .lulu-action-visual>.lulu-art{height:160px;max-width:160px}
 
 .quiz2-q-header{display:flex;align-items:center;gap:16px;margin:8px 0 16px}
 .quiz2-q-visual{flex:0 0 72px;width:72px;height:72px;display:flex;align-items:center;justify-content:center}
