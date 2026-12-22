@@ -202,9 +202,15 @@ function vocabKanjiWord(word,target,svg){return `<span class="vocab-kanji-word j
 function vocabDiffText(kind){return kind==='missing'?nL('A stroke is missing.','少了一筆。'):kind==='extra'?nL('An extra stroke was added.','多了一筆。'):nL('A stroke is in the wrong place.','有一筆位置不對。');}
 function vocabRebuildPrompt(word){return hasKanji(word)&&word.c&&word.c!=='X'?`<h2 class="jp vocab-target" lang="ja">${esc(word.c)}</h2>`:'';}
 function vocabRebuildCard(round){
-  const word=wordBy(round.q.id),target=vocabularyReading(word),limit=kanaUnits(target).length;
+  const word=wordBy(round.q.id),target=vocabularyReading(word),units=kanaUnits(target),limit=units.length;
   const full=vocabRebuildFull(round,limit);
-  const slots=Array.from({length:limit},(_,i)=>{const index=round.chosen[i];return index==null?`<span class="vocabulary-slot empty">${i+1}</span>`:`<button type="button" class="tile jp vocabulary-slot filled" data-vocab="slot" data-vocab-index="${i}" ${round.checked?'disabled':''}>${esc(round.tileBank[index])}</button>`;}).join('');
+  const slots=units.map((expected,i)=>{
+    const index=round.chosen[i];
+    if(index==null)return `<span class="vocabulary-slot empty">${i+1}</span>`;
+    const tile=round.tileBank[index];
+    const grade=round.checked?(rebuildCorrect(tile,expected)?' correct':' wrong'):'';
+    return `<button type="button" class="tile jp vocabulary-slot filled${grade}" data-vocab="slot" data-vocab-index="${i}" ${round.checked?'disabled':''}>${esc(tile)}</button>`;
+  }).join('');
   const bank=round.checked?'':`<div class="token-bank vocab-rebuild-bank">${round.tileBank.map((unit,index)=>{
     const selected=round.chosen.includes(index);
     return `<button type="button" class="tile jp ${selected?'selected':''}" data-vocab="tile" data-vocab-index="${index}" ${selected||full?'disabled':''}>${esc(unit)}</button>`;
@@ -226,8 +232,7 @@ function vocabRevisionPage(){
   const round=state.round;if(!round||round.mode!=='vocab-revision')return '';
   if(round.phase==='done'||round.activity==='adaptive'&&round.phase==='adaptive'&&round.queueIndex>=round.queue.length&&round.batch+2>=round.parts.length)return `<section class="study-wrap vocab-revision"><h1>${esc(nL('Revision complete','溫習完成'))}</h1><p>${round.completed.length} / ${round.total}</p><div class="card-actions"><button type="button" class="button primary" data-action="gameBack">${nL('Back to Vocabulary','返回詞彙')}</button></div></section>`;
   const body=round.activity==='adaptive'&&round.phase==='preview'?vocabPreviewCard(round):round.q?.stage==='match'?vocabMatchCard(round):round.q?.stage==='translate'?vocabTranslateCard(round):round.q?.stage==='kanji'?vocabKanjiCard(round):round.q?.stage==='rebuild'?vocabRebuildCard(round):round.q?.stage==='recall'?vocabRecallCard(round):vocabPreviewCard(round);
-  const extra=round.feedback==='wrong'&&round.q?.stage==='rebuild'?`<p class="jp" lang="ja">${esc(vocabularyReading(wordBy(round.q.id)))}</p>`:'';
-  const notice=round.feedback?`<div class="quiz2-result">${quiz2Notice(round.feedback,round,extra)}</div>`:'';
+  const notice=round.feedback?`<div class="quiz2-result">${quiz2Notice(round.feedback,round)}</div>`:'';
   const ready=round.phase==='preview'||round.q?.stage==='match'&&round.selected||round.q?.stage==='translate'&&round.selected||round.q?.stage==='kanji'&&round.selected!=null||round.q?.stage==='rebuild'&&vocabRebuildFull(round,kanaUnits(vocabularyReading(wordBy(round.q.id))).length)||round.q?.stage==='recall';
   const action=round.phase==='preview'?`<button type="button" class="button primary" data-vocab="continue">${nL('Continue','繼續')}</button>`:round.final?`<button type="button" class="button primary" data-vocab="next">${nL('Next','下一個')}</button>`:round.q?.stage==='match'||round.q?.stage==='translate'?'':`<button type="button" class="button primary" data-vocab="submit" ${ready?'':'disabled'}>${nL('Submit','提交')}</button>`;
   return `<section class="study-wrap vocab-revision"><h1 class="sr-only">${esc(vocabStageLabel(round))}</h1>${body}${notice}<div class="card-actions">${action}</div></section>`;

@@ -106,6 +106,8 @@ h2{font-size:22px;line-height:1.35}h3{font-size:18px}
 .quiz2-rebuild .vocabulary-answer-slots,.vocab-revision .vocabulary-answer-slots{display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;justify-content:flex-start;gap:8px;min-height:0;border-style:dashed}
 .quiz2-rebuild .vocabulary-slot,.vocab-revision .vocabulary-slot{display:inline-flex;align-items:center;justify-content:center;flex:0 0 48px;width:48px;height:48px;min-width:48px;min-height:48px;max-width:48px;max-height:48px;padding:0;border:1px dashed var(--md-outline);border-radius:12px;background:var(--md-surface-container-lowest);color:var(--md-on-surface-variant);font-size:12px;line-height:1;box-sizing:border-box;text-align:center}
 .quiz2-rebuild .vocabulary-slot.filled,.vocab-revision .vocabulary-slot.filled,.quiz2-rebuild .token-bank .tile.selected{background:var(--md-primary-container);color:var(--md-on-primary-container);border:1px dashed var(--md-primary);font-size:20px;visibility:visible;opacity:1;box-shadow:none}
+.vocab-revision .vocabulary-slot.filled.correct{background:var(--md-success-container);color:var(--md-on-success-container);border:1px dotted var(--md-success)}
+.vocab-revision .vocabulary-slot.filled.wrong{background:var(--md-error-container);color:var(--md-on-error-container);border:1px dotted var(--md-error)}
 .quiz2-rebuild .token-area .tile{background:var(--md-primary-container);color:var(--md-on-primary-container)}
 .quiz2-card-scene,.quiz2-card.quiz2-card-banner{grid-template-columns:112px minmax(0,1fr)}
 .quiz2-card-scene .lexical-card-visual,.quiz2-card.quiz2-card-banner .lexical-card-visual{width:112px;max-width:112px;height:112px;margin:0}
