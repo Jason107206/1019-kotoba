@@ -4,7 +4,7 @@ A bilingual English/Traditional Chinese Japanese study app with Lulu illustratio
 
 ## Learning sections
 
-- **Vocabulary** uses 187 distinct forms across 142 selected textbook rows and Assignment 1. Intro covers the classroom words on p. 25. Select one or more lessons and categories for Matching, Rebuild or kanji practice. Both targets and wrong answers come from this bank.
+- **Vocabulary** uses 193 distinct forms across 148 selected textbook rows and Assignment 1. Intro covers the classroom words on p. 25. Select one or more lessons and categories for Matching, Rebuild or kanji practice. Both targets and wrong answers come from this bank.
 - **Grammar & Sentences:** Question words, Sentence reordering, Particles & timetables, and Verbs & phrase completion. Topics and assistance levels are separate.
 - **Pictures & Dialogue:** interpret spatial pictures and practise everyday situational expressions. Normal/polite equivalents stay together.
 
@@ -16,7 +16,7 @@ The original inventory contains 338 lexical records, of which 328 are ready for 
 
 ## Implementation and content rules
 
-`dist/` is the deployed application. `content-repairs.js` supplies reviewed meanings without changing Japanese/IDs/chapters. `learning-taxonomy.js` defines intentional lexical membership by ID. `learning-navigation.js` defines task homes, canonical scene ownership, scopes and compatibility aliases. The separate [Vocab bank](dist/textbook-vocabulary.js) records each source lesson, printed page, section and row. Page 70 includes rows 1–21, starting with 行きます, 来ます and 帰ります. The printed country list supplies p. 29 rows 1–10. Page 81 skips row 40 and includes 関連単語 1 (メキシコ). The six classroom terms on p. 25 and six rows with alternative forms bring the selection to 151 forms before merging repeated 試験 and 宿題. English glosses and the introductory Chinese glosses were supplied for practice. The other textbook Chinese glosses follow the scans.
+`dist/` is the deployed application. `content-repairs.js` supplies reviewed meanings without changing Japanese/IDs/chapters. `learning-taxonomy.js` defines intentional lexical membership by ID. `learning-navigation.js` defines task homes, canonical scene ownership, scopes and compatibility aliases. The separate [Vocab bank](dist/textbook-vocabulary.js) records each source lesson, printed page, section and row. Page 70 includes rows 1–21, starting with 行きます, 来ます and 帰ります. Page 28 includes rows 7–16; the printed country list supplies p. 29 rows 1–10. Page 81 skips row 40 and includes 関連単語 1 (メキシコ). The six classroom terms on p. 25 and six rows with alternative forms bring the selection to 157 forms before merging repeated 試験 and 宿題. English glosses and the introductory Chinese glosses were supplied for practice. The other textbook Chinese glosses follow the scans, with the 社員 usage note shortened for practice.
 
 Select **Assignment 1** in Vocabulary to study the 33 exercise words and worked examples on pages 4–5, plus 11 terms from the headings and directions. The 104 individual kana prompts are spelling drills. Six words also occur in the textbook and keep a single ID across selections. Assignment meanings are supplied in English and Traditional Chinese. The app shows printed kana and uses hiragana for Rebuild.
 
