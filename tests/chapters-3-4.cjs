@@ -13,8 +13,8 @@ assert.equal(ev('progress.activities["dialogue-choice-meet"].wins'),2);assert.eq
 for(const [ch,count,forms] of [[3,36,54],[4,48,62]]){
  const rows=plain(ev(`CHAPTER_SOURCE_ROWS[${ch}]`));
  assert.deepEqual([...new Set(rows.filter(r=>/^\d/.test(r.row)).map(r=>parseInt(r.row,10)))].sort((a,b)=>a-b),Array.from({length:count},(_,i)=>i+1));
- assert.equal(rows.length,forms);assert.equal(ev(`vocabularyStudySet('chapter-${ch}').ids.length`),forms);
- assert.equal(ev(`CHAPTER_SOURCE_ROWS[${ch}].every(r=>inChapter(wordBy(r.word),${ch})&&VOCABULARY_WORD_IDS.has(r.word))`),true);
+ assert.equal(rows.length,forms);assert.equal(ev(`vocabularyStudySet('chapter-${ch}').ids.length`),ch===3?29:12);
+ assert.equal(ev(`CHAPTER_SOURCE_ROWS[${ch}].every(r=>inChapter(wordBy(r.word),${ch})&&REFERENCE_PRACTICE_IDS.has(r.word))`),true);
  for(const mode of ['write','vocabulary-rebuild','kanji-writing']){
   ev(`startWordSet('${mode}','chapter-${ch}')`);
   assert.equal(ev(`state.round.ids.every(id=>inChapter(wordBy(id),${ch}))`),true);
@@ -25,7 +25,7 @@ for(const [ch,count,forms] of [[3,36,54],[4,48,62]]){
 }
 assert.equal(ev('WORDS.filter(w=>w.kana==="そちら").length'),1);
 assert.deepEqual(plain(ev('wordChapters(wordBy("3-06"))')),[3,4]);
-assert.equal(ev('new Set(vocabularyStudySet("all").ids).size'),338);
+assert.equal(ev('new Set(vocabularyStudySet("all").ids).size'),149);
 assert.equal(ev('WORDS.filter(w=>w.kana==="おととい").length'),1);assert.equal(ev('WORDS.filter(w=>w.kana==="きのう").length'),1);
 assert.equal(ev('wordBy("4-28").c'),'X');assert.equal(ev('wordBy("4-r2").jp'),'ペキン');
 assert.equal(ev('wordBy("3-16a").jp'),'トイレ');assert.equal(ev('wordBy("3-16b").c'),'お手洗い');

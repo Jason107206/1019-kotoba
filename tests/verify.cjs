@@ -6,7 +6,7 @@ for(const w of plain(ev('WORDS.filter(wordGameReady)'))){assert.equal(ev(`gradeW
 assert.equal(ev(`gradeWord(wordBy('1-09'),'がくせい','學生').score`),.5);assert.equal(ev(`gradeWord(wordBy('2-18'),'かき','X').bOk`),false);
 for(const s of plain(ev('SENTENCES'))){const ids=s.tokens.map((_,i)=>i);assert.equal(ev(`gradeSentence(sentenceBy('${s.id}'),${JSON.stringify(ids)})`),true);assert.equal(ev(`gradeSentence(sentenceBy('${s.id}'),${JSON.stringify(ids.slice(1))})`),false);assert.equal(ev(`gradeSentence(sentenceBy('${s.id}'),${JSON.stringify([...ids].reverse())})`),false);}
 assert.equal(ev(`rebuildCorrect('か\u3099','が')`),true);assert.equal(ev(`rebuildCorrect('しや','しゃ')`),false);assert.equal(ev(`rebuildCorrect('せいんせ','せんせい')`),false);
-ev(`vocabStartIndependent('rebuild',[wordBy('4-25')]);state.round.tileBank=['お','ぅ','き']`);
+ev(`vocabStartIndependent('rebuild',[TEXTBOOK_BY_ID.get('2-07')]);state.round.tileBank=['お','ぅ','き']`);
 const vocabClick=handlers.click.find(handler=>handler.toString().includes("closest('[data-vocab]')"));
 function clickVocab(kind,index){const button={dataset:{vocab:kind,vocabIndex:String(index)},disabled:false};vocabClick({target:{closest:()=>button},preventDefault(){},stopPropagation(){}});}
 clickVocab('tile',0);clickVocab('tile',1);clickVocab('tile',2);

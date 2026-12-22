@@ -4,7 +4,7 @@ const p=s=>plain(ev(s)),equal=(a,b)=>assert.deepEqual(a,b);
 for(const [input,expected] of [['3',['3']],[4,['4']],[null,['all']],[[],['all']],[['4','1','3','1'],['1','3','4']],[['all','2'],['all']],[['9','x'],['all']]])equal(p(`normalizeChapters(${JSON.stringify(input)})`),expected);
 let selected=['all'];for(const [ch,expected] of [['1',['1']],['3',['1','3']],['4',['1','3','4']],['3',['1','4']],['all',['all']],['2',['2']],['2',['all']]]){selected=p(`toggleChapter(${JSON.stringify(selected)},'${ch}')`);equal(selected,expected);}
 // Check every nonempty subset against raw canonical record chapter memberships.
-const raw=p('WORDS'),classification=new Map(p('[...WORD_CLASSIFICATION]'));let checked=0;
+const textbook=p('VOCABULARY_WORDS'),raw=p('WORDS'),classification=new Map(p('[...WORD_CLASSIFICATION]'));let checked=0;
 const overlaps=raw.filter(w=>w.chapters?.length>1);assert.ok(overlaps.length);
 for(const key of ['vocabulary','reference','handwriting'])for(let mask=1;mask<64;mask++){
  const chapters=Array.from({length:6},(_,i)=>i+1).filter(ch=>mask&(1<<(ch-1)));
@@ -12,7 +12,7 @@ for(const key of ['vocabulary','reference','handwriting'])for(let mask=1;mask<64
  const groups=p(`scopeOptions('${key}').groups`);
  for(const [group] of groups){ev(`learningScope('${key}').group='${group}';learningScope('${key}').topic='all'`);for(const [topic] of p(`scopeOptions('${key}').topics`)){
   ev(`learningScope('${key}').topic='${topic}'`);
-  const actual=p(`scopedWords('${key}',${key!=='reference'}).map(w=>w.id)`).sort(),expected=raw.filter(w=>(w.chapters||[w.ch]).some(ch=>chapters.includes(ch))&&(group==='all'||classification.get(w.id).group===group)&&(topic==='all'||classification.get(w.id).subgroup===topic)&&(key==='reference'||ev(`wordGameReady(wordBy('${w.id}'))`))&&(key!=='handwriting'||ev(`hasKanji(wordBy('${w.id}'))`))).map(w=>w.id).sort();
+  const actual=p(`scopedWords('${key}',${key!=='reference'}).map(w=>w.id)`).sort(),expected=(key==='vocabulary'?textbook:raw).filter(w=>(w.chapters||[w.ch]).some(ch=>chapters.includes(ch))&&(group==='all'||(w.textbookGroup||classification.get(w.id).group)===group)&&(topic==='all'||classification.get(w.id).subgroup===topic)&&(key==='reference'||ev(`wordGameReady(wordBy('${w.id}'))`))&&(key!=='handwriting'||ev(`hasKanji(wordBy('${w.id}'))`))).map(w=>w.id).sort();
   equal(actual,expected);assert.equal(new Set(actual).size,actual.length);checked++;
  }}
 }

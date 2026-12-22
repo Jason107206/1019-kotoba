@@ -1,6 +1,10 @@
 'use strict';
 // Each plan points to an existing lexical ID; no target Japanese is included in artwork.
 const LULU_WORD_PLANS={
+  "intro-p25-8-1": { "strategy": "object", "object": "badge", "meaning": "name" },
+  "intro-p25-10-1": { "strategy": "conversation", "purpose": "reactions", "pose": "thinking", "reaction": "?", "meaning": "question" },
+  "intro-p25-10-2": { "strategy": "conversation", "purpose": "reactions", "pose": "speaking", "reaction": "✓", "meaning": "answer" },
+  "intro-p25-10-3": { "strategy": "object", "object": "notebook", "meaning": "example" },
   "1-01": {
     "strategy": "action",
     "pose": "self",
