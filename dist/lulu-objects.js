@@ -196,3 +196,23 @@ function luluPreviewVisual(word){
 LULU_OBJECTS['number-board']='<rect x="9" y="12" width="102" height="82" rx="7" fill="#d5e6df"/><path d="m28 112 12-18m52 18-12-18" stroke="#925b38" stroke-width="4"/><text x="60" y="66" text-anchor="middle" font-family="sans-serif" font-size="36" fill="#704832" stroke="none">123</text>';
 LULU_OBJECTS.homework=LULU_OBJECTS.test+'<path d="m77 103 22-40 10 6-22 40Z" fill="#e9c071" stroke="#925b38" stroke-width="3"/>';
 LULU_OBJECTS.report='<g stroke="#925b38" stroke-width="4"><path d="M32 9h71v92H32Z" fill="#d8c4de"/><path d="M18 19h71v92H18Z" fill="#fff7e6"/><path d="M30 36h47M30 48h36"/><path d="M32 94V76h9v18Zm18 0V61h9v33Zm18 0V70h9v24Z" fill="#adc9c5"/></g>';
+
+// Assignment 1 picture cues. Keep written answers out of the illustrations.
+Object.assign(LULU_OBJECTS,{
+ snow:'<g fill="none" stroke="#75a9bd"><path d="M60 15v90M21 38l78 44M21 82l78-44"/><path d="M49 24l11 11 11-11M49 96l11-11 11 11M22 51l15-4-4-15M98 69l-15 4 4 15M22 69l15 4-4 15M98 51l-15-4 4-15"/></g><circle cx="60" cy="60" r="7" fill="#d8f1f5"/>',
+ courage:'<path fill="#f5d490" d="M60 13l38 14v29c0 25-16 40-38 51-22-11-38-26-38-51V27z"/><path fill="#ed9194" d="M60 82C42 69 35 61 35 51c0-15 18-20 25-7 7-13 25-8 25 7 0 10-7 18-25 31z"/>',
+ plain:'<circle cx="60" cy="60" r="44" fill="#d9eef1"/><path fill="#b8d6aa" d="M16 62q17-7 42 0 20-9 46 0a44 44 0 0 1-88 0z"/><path fill="none" d="M22 82q21-6 40 0 19-7 36 0"/><circle cx="78" cy="40" r="9" fill="#f7d98d"/>',
+ pass:'<path fill="#e9cda7" d="M25 104V38q0-25 35-25t35 25v66H79V40q0-12-19-12T41 40v64z"/><path fill="none" stroke="#e97970" stroke-width="7" d="M15 69h84M83 54l16 15-16 15"/>',
+ parking:'<rect x="14" y="15" width="44" height="65" rx="8" fill="#a9d4df"/><path fill="none" stroke="#fff" stroke-width="7" d="M29 65V30h13c14 0 14 19 0 19H29"/><path fill="#f3c786" d="M35 74l8-17q3-5 10-5h24q7 0 10 5l8 17 7 5v13H28V79z"/><circle cx="43" cy="92" r="7" fill="#b5c4bd"/><circle cx="87" cy="92" r="7" fill="#b5c4bd"/><path fill="#d9eef1" d="M48 58h34l7 15H41z"/>',
+ origin:'<circle cx="60" cy="60" r="17" fill="#f4c789"/><path fill="none" d="M60 31V13m-8 8l8-8 8 8M89 60h18m-8-8l8 8-8 8M60 89v18m-8-8l8 8 8-8M31 60H13m8-8l-8 8 8 8"/>',
+ more:'<rect x="15" y="73" width="30" height="20" rx="4" fill="#b8d8cb"/><path d="M65 25h30v68H65zM65 48h30M65 71h30" fill="#f2c894"/><path fill="none" d="M28 49h22M39 38v22"/>',
+ prices:'<path fill="#f4ca8b" d="M16 55l39-39h36l13 13v36l-39 39z"/><circle cx="83" cy="37" r="6" fill="#fff7e9"/><path fill="none" d="M40 49l17 15 17-15M57 64v18m-12-17h24m-24 8h24"/>',
+ fire:'<path fill="#ef9370" d="M61 12c4 22-14 27-9 43 8-3 13-11 15-18 21 14 31 29 29 45-2 18-17 27-36 27S24 99 24 82c0-17 8-29 17-40 1 7 2 10 5 13Q42 30 61 12Z"/><path fill="#f8d98c" d="M60 101c-11 0-19-7-19-17 0-9 7-17 16-24 0 8 4 12 7 14 2-5 4-8 5-12 8 7 12 14 12 22 0 10-9 17-21 17z"/>',
+ applause:'<path fill="#f3b386" d="M52 83L74 34q5-8 9-3l-2 16 10-8q7 0 4 10l-7 20 11-10q12-3 5 11L79 101Z"/><path fill="#f4d0ae" d="M40 103L23 85q-5-6 0-10 4-3 9 1l8 6-15-24q-3-6 2-8 4-2 7 3l13 19-13-28q-2-5 3-7 5-2 7 4l12 23-8-26q-1-5 4-6 5-1 7 5l9 30 1-14q1-6 6-5 5 0 5 6l-1 27q-1 15-12 22z"/><path fill="none" stroke="#e6a44e" d="M27 24l-7-8M50 19l-2-11M73 20l7-9"/>',
+ sound:'<path fill="#a9d4df" d="M18 48h18l25-21v66L36 72H18z"/><path fill="none" d="M74 45q16 15 0 30M85 32q28 28 0 56"/>',
+ stamp:'<rect x="16" y="12" width="88" height="96" fill="#f5e0b7" stroke-dasharray="5 6"/><rect x="29" y="26" width="62" height="68" rx="3" fill="#c4e0dc"/><circle cx="69" cy="46" r="8" fill="#f6d17e"/><path fill="#a9cfaa" d="M29 78l18-20 15 14 10-9 19 15v16H29z"/>',
+ cupful:'<path fill="#d9eef1" d="M28 21h64l-6 76q-1 9-10 9H44q-9 0-10-9z"/><path fill="#8bc9dc" d="M30 33q10-6 20 0t20 0 20 0l-4 64q-1 9-10 9H44q-9 0-10-9z"/><path fill="none" stroke="#fff" d="M43 50l3 30"/>',
+ minute:'<circle cx="60" cy="65" r="42" fill="#f9e2ac"/><path fill="none" d="M60 23V13M48 12h24M60 32v5M27 65h5M88 65h5M60 93v5"/><text x="60" y="72" text-anchor="middle" font-size="22" fill="#704832" stroke="none">1:00</text>',
+ longVowel:'<path fill="none" stroke="#e99887" stroke-width="8" d="M12 60h19q8 0 13-13 5-12 10 0l12 26q5 12 10 0 5-13 13-13h19"/><path fill="none" stroke="#6caba2" d="M20 91h80M20 85v12M100 85v12"/>',
+ doubleConsonant:'<path fill="none" stroke="#e99887" stroke-width="8" d="M11 65h9l7-20 7 40 7-20h8M71 65h8l7-20 7 40 7-20h9"/><path fill="none" stroke="#6caba2" d="M56 43v44M64 43v44"/>'
+});

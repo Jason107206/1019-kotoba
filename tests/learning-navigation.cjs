@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),{app,ev,plain,s
 assert.equal(ev('WORD_CLASSIFICATION.size'),338);assert.equal(ev('LEARNING_TAXONOMY.length'),12);assert.equal(ev('new Set(LEARNING_TAXONOMY.flatMap(g=>g.ids)).size'),338);assert.equal(ev('LEARNING_TAXONOMY.flatMap(g=>g.ids).length'),338);
 assert.ok(ev('LEARNING_TAXONOMY.every(g=>g.description&&g.descriptionZh&&g.zh&&g.subgroups.every(s=>s.label&&s.zh&&s.ids.length))'));
 for(const [id,group,sub] of [['1-18','numbers','counters'],['2-27','travel','vehicles'],['4-46','linking','particles'],['4-33','actions','events'],['csv-a0827d7777003ef6','time','calendar'],['csv-9263b75441c6fb63','time','relative'],['2-c1','everyday','attention']])assert.deepEqual(plain(ev(`WORD_CLASSIFICATION.get('${id}')`)).group,group);
-assert.equal(ev('WORDS.filter(wordGameReady).length'),328);assert.equal(ev('scopedWords("reference").length'),338);assert.equal(ev('scopedWords("vocabulary",true).length'),146);
+assert.equal(ev('WORDS.filter(wordGameReady).length'),328);assert.equal(ev('scopedWords("reference").length'),338);assert.equal(ev('scopedWords("vocabulary",true).length'),187);
 const crypto=require('node:crypto'),baseline=require('../reports/navigation-baseline.json');for(const [name,expression] of Object.entries(baseline.expressions))assert.equal(crypto.createHash('sha256').update(ev('JSON.stringify('+expression+')')).digest('hex'),baseline.hashes[name],name+' must preserve source content and scoring');
 const scopes=['vocabulary','reference','handwriting','grammar','pictures'];let combinations=0;
 for(const key of scopes)for(const ch of ['all','1','2','3','4','5','6']){

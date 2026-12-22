@@ -3,7 +3,7 @@
 // classroom list. Its glosses and all English translations are editorial.
 // Each row: lesson, printed page, section, row number, forms, optional notation.
 // Each form: stable ID, printed reading, written form (empty if same), zh, en.
-const TEXTBOOK_CHAPTERS=[0,...CHAPTERS];
+const TEXTBOOK_CHAPTERS=[0,...CHAPTERS,'a1'];
 const TEXTBOOK_ROWS=[
   [0,25,"II",8,[["intro-p25-8-1","なまえ","名前","名字","name"]]],
   [0,25,"II",9,[["4-32","しけん","試験","考試","exam"],["csv-e8e2f46fabc20cd4","しゅくだい","宿題","家庭作業","homework"]]],
@@ -89,6 +89,9 @@ const TEXTBOOK_ROWS=[
   [4,61,"関連単語",2,[["4-r2","ペキン","","北京","Beijing"]]],
   [4,61,"関連単語",3,[["4-r3","ロサンゼルス","","洛杉磯","Los Angeles"]]],
   [4,61,"関連単語",4,[["4-r4","ロンドン","","倫敦","London"]]],
+  [5,70,"単語",1,[["csv-e5f8b4417ebfe19c","いきます","行きます","去","go"]]],
+  [5,70,"単語",2,[["csv-d210788ec91c38a2","きます","来ます","來","come"]]],
+  [5,70,"単語",3,[["csv-a24023d5cf432e72","かえります","帰ります","回","return home"]]],
   [5,70,"単語",4,[["csv-3b693859f9dedc50","がっこう","学校","學校","school"]]],
   [5,70,"単語",5,[["csv-3e715ed68e25a4b2","スーパー","","超市","supermarket"]]],
   [5,70,"単語",6,[["csv-96faf26ff6e24abe","えき","駅","車站","station"]]],
@@ -146,6 +149,49 @@ const TEXTBOOK_ROWS=[
   [6,81,"関連単語",1,[["csv-15a68a335b8ce750","メキシコ","","墨西哥","Mexico"]]],
 ];
 
+// Assignment 1 uses the same form IDs for words already in the textbook.
+// Q1 and Q2 are the worked examples before each set of numbered exercises.
+function textbookForm(id){
+  const form=TEXTBOOK_ROWS.flatMap(row=>row[4]).find(entry=>entry[0]===id);
+  if(!form)throw Error('Unknown textbook form: '+id);
+  return form;
+}
+const ASSIGNMENT_ONE_ROWS=[
+  ['a1',1,"1","instructions",[["a1-hiragana","ひらがな","","平假名","hiragana"],["a1-write","かきなさい","書きなさい","請寫下","write (instruction)"]]],
+  ['a1',1,"1-1","heading",[["a1-seion","せいおん","清音","清音","unvoiced kana sounds"]]],
+  ['a1',2,"1-2","heading",[["a1-dakuon","だくおん","濁音","濁音","voiced kana sounds"]]],
+  ['a1',2,"1-2-2","heading",[["a1-handakuon","はんだくおん","半濁音","半濁音","p-row kana sounds"]]],
+  ['a1',3,"1-3","heading",[["a1-yoon","ようおん","拗音","拗音","contracted kana sounds"]]],
+  ['a1',4,"2","instructions",[textbookForm("intro-p25-10-3"),["a1-romaji","ローマじ","ローマ字","羅馬字","Roman letters"],["a1-kanji","かんじ","漢字","漢字","kanji; Chinese characters"]]],
+  ['a1',4,"2-1","heading",[["a1-choon","ちょうおん","長音","長音","long vowel"]]],
+  ['a1',4,"2-1","Q1",[["3-01","ここ","","這裡","here"],["a1-high-school","こうこう","高校","高中","high school"]]],
+  ['a1',4,"2-1",1,[["a1-aunt","おばさん","叔母さん","阿姨；姑姑；嬸嬸","aunt"],["a1-grandmother","おばあさん","お婆さん","祖母；外祖母；老奶奶","grandmother; elderly woman"]]],
+  ['a1',4,"2-1",2,[["a1-uncle","おじさん","叔父さん","叔叔；舅舅","uncle"],["a1-grandfather","おじいさん","お爺さん","祖父；外祖父；老爺爺","grandfather; elderly man"]]],
+  ['a1',4,"2-1",3,[["a1-snow","ゆき","雪","雪","snow"],["a1-courage","ゆうき","勇気","勇氣","courage"]]],
+  ['a1',4,"2-1",4,[textbookForm("3-15"),["a1-plain","へいや","平野","平原","plain; flatland"]]],
+  ['a1',4,"2-1","Q2",[["a1-pass","とおる","通る","通過；經過","pass through"]]],
+  ['a1',4,"2-1",5,[["a1-sister","おねえさん","お姉さん","姊姊","older sister"]]],
+  ['a1',4,"2-1",6,[textbookForm("2-19")]],
+  ['a1',4,"2-1",7,[["a1-osaka","おおさか","大阪","大阪","Osaka"]]],
+  ['a1',4,"2-1",8,[["a1-lesson","じゅぎょう","授業","課堂；課程","class; lesson"]]],
+  ['a1',4,"2-1",9,[["a1-numeral","すうじ","数字","數字","numeral; digit"]]],
+  ['a1',4,"2-1",10,[["a1-parking","ちゅうしゃじょう","駐車場","停車場","parking lot"]]],
+  ['a1',5,"2-2","heading",[["a1-sokuon","そくおん","促音","促音","doubled consonant"]]],
+  ['a1',5,"2-2","Q1",[["a1-origin","もと","元","起源；根源","origin; source"],["a1-more","もっと","","更多；更","more"]]],
+  ['a1',5,"2-2",1,[["a1-subordinate","ぶか","部下","下屬","subordinate"],["a1-prices","ぶっか","物価","物價","prices; price level"]]],
+  ['a1',5,"2-2",2,[["a1-fire","かさい","火災","火災","fire; blaze"],["a1-applause","かっさい","喝采","喝采；歡呼","applause; cheers"]]],
+  ['a1',5,"2-2",3,[["a1-sound","おと","音","聲音","sound"],["a1-husband","おっと","夫","丈夫","husband"]]],
+  ['a1',5,"2-2","Q2",[["a1-diary","にっき","日記","日記","diary"]]],
+  ['a1',5,"2-2",4,[textbookForm("2-09")]],
+  ['a1',5,"2-2",5,[["a1-stamp","きって","切手","郵票","postage stamp"]]],
+  ['a1',5,"2-2",6,[["a1-cupful","いっぱい","一杯","一杯；滿滿的","one cupful; full"]]],
+  ['a1',5,"2-2",7,[textbookForm("csv-3b693859f9dedc50")]],
+  ['a1',5,"2-2",8,[["a1-hokkaido","ほっかいどう","北海道","北海道","Hokkaido"]]],
+  ['a1',5,"2-2",9,[textbookForm("csv-ee51b3e0ae0fd355")]],
+  ['a1',5,"2-2",10,[["a1-minute","いっぷん","一分","一分鐘","one minute"]]],
+];
+const VOCABULARY_ROWS=[...TEXTBOOK_ROWS,...ASSIGNMENT_ONE_ROWS];
+
 // Textbook categories and explicit membership are independent of the reference taxonomy.
 const TEXTBOOK_GROUPS=[
   {"id": "study", "en": "Study", "zh": "學習"},
@@ -159,19 +205,23 @@ const TEXTBOOK_GROUPS=[
   {"id": "food", "en": "Food and Drinks", "zh": "食物與飲料"},
   {"id": "events", "en": "Events", "zh": "活動"},
   {"id": "frequency", "en": "Frequency", "zh": "頻率"},
+  {"id": "nature", "en": "Nature", "zh": "自然"},
+  {"id": "concepts", "en": "Concepts & Quantities", "zh": "概念與數量"},
 ];
 const TEXTBOOK_GROUP_IDS={
-  "study": ["intro-p25-8-1", "4-32", "csv-e8e2f46fabc20cd4", "intro-p25-10-1", "intro-p25-10-2", "intro-p25-10-3"],
+  "study": ["a1-hiragana", "a1-write", "a1-seion", "a1-dakuon", "a1-handakuon", "a1-yoon", "a1-romaji", "a1-kanji", "a1-choon", "a1-lesson", "a1-numeral", "a1-sokuon", "intro-p25-8-1", "4-32", "csv-e8e2f46fabc20cd4", "intro-p25-10-1", "intro-p25-10-2", "intro-p25-10-3"],
   "occupations": ["1-07", "1-08", "1-09", "1-10"],
   "countries": ["1-r1", "1-r2", "1-r3", "1-r4", "1-r5", "1-r6", "1-r7", "1-r8", "1-r9", "1-r10", "2-33", "2-34", "3-22a", "3-22b", "3-r1", "3-r2", "3-r3", "3-r4", "3-r5", "3-r6", "4-r1", "4-r2", "4-r3", "4-r4", "csv-15a68a335b8ce750"],
-  "books": ["2-07", "2-08", "2-09", "2-10", "2-11", "2-12", "2-13", "2-14", "2-15", "2-16", "2-17", "csv-c11a3275fec09a2b", "csv-1dcf2c3f1c019d5f"],
-  "objects": ["2-18", "2-19", "2-20", "2-21", "2-22", "2-23", "2-24", "2-25", "2-26", "2-28", "2-29", "2-32a", "2-32b", "3-17", "3-18", "3-19", "3-20", "3-21", "3-25", "3-26", "4-c1", "csv-39827ceb3d02520a", "csv-636d771fbcf06c13", "csv-a21d0ee87a3c3deb"],
-  "places": ["3-09", "3-10", "3-11", "3-12", "3-13", "3-14", "3-15", "3-16a", "3-16b", "3-23", "3-24", "3-28", "3-29", "4-08", "4-09", "4-10", "4-11", "csv-3b693859f9dedc50", "csv-3e715ed68e25a4b2", "csv-96faf26ff6e24abe", "csv-c1bbf30546c0876e", "csv-fe19f59584c74922"],
-  "commute": ["2-27", "csv-c98d6b858839265e", "csv-337bdbc7d43ef9ad", "csv-877ca5f99e8338a8", "csv-8fea79d5439bf91d", "csv-75cc337163f92d4a", "csv-866bfdb4796056e3", "csv-6cec773780557979", "csv-5a10eafbbd35a055", "csv-f50227659b484b36", "csv-3236ade61764e870", "csv-97d70ee391716129", "csv-ee51b3e0ae0fd355"],
-  "people": ["csv-d174a32922550b37", "csv-66356e973c57c474", "csv-d4dffb5a5b803637", "csv-3ba73c6ea36b4989", "csv-85fc29e4499613fa"],
-  "food": ["2-30", "2-31", "3-27", "csv-6bcbca4ff9d1339c", "csv-49dbdb19c4ed703b", "csv-1e0b486bbcdc48d6", "csv-affaad7513b5d4c8", "csv-de32617ea8103232", "csv-9d3438acae746a2b", "csv-b7e64825c6bfc605", "csv-5d4309a567cd471b", "csv-0bad5ff77209d4f0", "csv-c95c5a42a2c4dc0f", "csv-4eb49f0d02d973b0", "csv-73d6ed4fb078beac", "csv-8f8245c5ed921c82", "csv-c5e1b6f79ac06f78", "csv-bc3c569041e86eb6", "csv-59fc344c5d6c0e5b", "csv-c90996b5e92d7c1e", "csv-b4278971fe60aaba", "csv-466ef427aeaa04c0"],
-  "events": ["4-33", "4-34", "csv-9c2a0dad1676a16c", "csv-1981cf9bdbeb6a22", "csv-7dc41055c5283da3", "csv-59357d2a2ba16d1d", "csv-36a14c686f5072d1"],
+  "books": ["a1-diary", "2-07", "2-08", "2-09", "2-10", "2-11", "2-12", "2-13", "2-14", "2-15", "2-16", "2-17", "csv-c11a3275fec09a2b", "csv-1dcf2c3f1c019d5f"],
+  "objects": ["a1-stamp", "2-18", "2-19", "2-20", "2-21", "2-22", "2-23", "2-24", "2-25", "2-26", "2-28", "2-29", "2-32a", "2-32b", "3-17", "3-18", "3-19", "3-20", "3-21", "3-25", "3-26", "4-c1", "csv-39827ceb3d02520a", "csv-636d771fbcf06c13", "csv-a21d0ee87a3c3deb"],
+  "places": ["3-01", "a1-high-school", "a1-osaka", "a1-parking", "a1-hokkaido", "3-09", "3-10", "3-11", "3-12", "3-13", "3-14", "3-15", "3-16a", "3-16b", "3-23", "3-24", "3-28", "3-29", "4-08", "4-09", "4-10", "4-11", "csv-3b693859f9dedc50", "csv-3e715ed68e25a4b2", "csv-96faf26ff6e24abe", "csv-c1bbf30546c0876e", "csv-fe19f59584c74922"],
+  "commute": ["csv-e5f8b4417ebfe19c", "csv-d210788ec91c38a2", "csv-a24023d5cf432e72", "a1-pass", "2-27", "csv-c98d6b858839265e", "csv-337bdbc7d43ef9ad", "csv-877ca5f99e8338a8", "csv-8fea79d5439bf91d", "csv-75cc337163f92d4a", "csv-866bfdb4796056e3", "csv-6cec773780557979", "csv-5a10eafbbd35a055", "csv-f50227659b484b36", "csv-3236ade61764e870", "csv-97d70ee391716129", "csv-ee51b3e0ae0fd355"],
+  "people": ["a1-aunt", "a1-grandmother", "a1-uncle", "a1-grandfather", "a1-sister", "a1-subordinate", "a1-husband", "csv-d174a32922550b37", "csv-66356e973c57c474", "csv-d4dffb5a5b803637", "csv-3ba73c6ea36b4989", "csv-85fc29e4499613fa"],
+  "food": ["a1-cupful", "2-30", "2-31", "3-27", "csv-6bcbca4ff9d1339c", "csv-49dbdb19c4ed703b", "csv-1e0b486bbcdc48d6", "csv-affaad7513b5d4c8", "csv-de32617ea8103232", "csv-9d3438acae746a2b", "csv-b7e64825c6bfc605", "csv-5d4309a567cd471b", "csv-0bad5ff77209d4f0", "csv-c95c5a42a2c4dc0f", "csv-4eb49f0d02d973b0", "csv-73d6ed4fb078beac", "csv-8f8245c5ed921c82", "csv-c5e1b6f79ac06f78", "csv-bc3c569041e86eb6", "csv-59fc344c5d6c0e5b", "csv-c90996b5e92d7c1e", "csv-b4278971fe60aaba", "csv-466ef427aeaa04c0"],
+  "events": ["a1-fire", "a1-applause", "4-33", "4-34", "csv-9c2a0dad1676a16c", "csv-1981cf9bdbeb6a22", "csv-7dc41055c5283da3", "csv-59357d2a2ba16d1d", "csv-36a14c686f5072d1"],
   "frequency": ["csv-ad4bed84d1d20277", "csv-ddb642595b09a8d7", "csv-f66659321ab61768", "csv-c3c059abac5ad613", "csv-6b187d085f20d980"],
+  "nature": ["a1-snow", "a1-plain"],
+  "concepts": ["a1-courage", "a1-origin", "a1-more", "a1-prices", "a1-sound", "a1-minute"],
 };
 const TEXTBOOK_GROUP_BY_ID=new Map();
 for(const [group,ids] of Object.entries(TEXTBOOK_GROUP_IDS))for(const id of ids){
@@ -180,12 +230,11 @@ for(const [group,ids] of Object.entries(TEXTBOOK_GROUP_IDS))for(const id of ids)
 }
 
 const TEXTBOOK_BY_ID=new Map();
-for(const [ch,page,section,row,forms,printed] of TEXTBOOK_ROWS){
+for(const [ch,page,section,row,forms,printed] of VOCABULARY_ROWS){
   const source={ch,page,section,row,printed};
   for(const [id,jp,written,zh,en] of forms){
     const existing=TEXTBOOK_BY_ID.get(id);
-    // 試験 and 宿題 also occur in the introduction. Keep the later printed
-    // gloss, both source locations, and a single practice ID.
+    // Keep all source locations and one practice ID for shared words.
     if(existing){
       existing.chapters.push(ch);
       existing.textbookSources.push(source);
@@ -206,7 +255,7 @@ const VOCABULARY_WORDS=[...TEXTBOOK_BY_ID.values()];
 function textbookWordsFor(chapters){
   if(chapters.includes('all'))return VOCABULARY_WORDS;
   const selected=new Set();
-  for(const [ch,,,,forms] of TEXTBOOK_ROWS){
+  for(const [ch,,,,forms] of VOCABULARY_ROWS){
     if(chapters.includes(String(ch)))for(const [id] of forms)selected.add(TEXTBOOK_BY_ID.get(id));
   }
   return [...selected];
