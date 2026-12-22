@@ -4,13 +4,19 @@ The runtime hierarchy is defined in `learning-taxonomy.js` (lexical membership) 
 
 ## Primary homes
 
-- **Vocabulary:** meanings, readings and written forms. All vocabulary practice uses the 328 ready lexical records. Word reference contains all 338 records, with short availability messages for the ten unresolved readings. Recall, Rebuild, typed Kanji recall and Kanji Writing use readiness checks.
+- **Vocabulary:** meanings, readings and written forms. The textbook bank provides 146 distinct forms for vocabulary practice. Word reference contains all 338 records, with short availability messages for the ten unresolved readings. Recall, Rebuild, typed Kanji recall and Kanji Writing use readiness checks.
 - **Grammar & Sentences:** Question words; Sentence reordering; Particles & timetables; Verbs & phrase completion. A task must be selected before methods are offered. Topic families and chapters intersect. Question-word conversations are counted as 15 canonical scenes / 18 forms.
 - **Pictures & Dialogue:** Picture conversations (9 scenes / 12 forms) and Situational expressions (17 scenes / 17 forms). All-groups rounds deduplicate scenes by canonical ID. Independent methods reuse existing partial- or whole-response questions; multiple-blank practice reuses the eight existing picture questions.
 
 Numbers, Kanji Writing, Timed practice, Mixed practice and Word reference remain utility destinations with links from their primary homes. Timed practice keeps its existing 15-minute deadline, 10-word/5-sentence distribution, 20-point score and original Chapters 1–2 sample pool. Mixed practice keeps its existing 20-point sampling/scoring. The internal route/state names and storage keys for these activities remain unchanged.
 
-## Lexical taxonomy
+## Textbook categories
+
+[The textbook bank](../dist/textbook-vocabulary.js) assigns each form to one of 11 categories. Countries includes cities and languages. Objects includes clothing, electronics, furniture and equipment. Places includes rooms and buildings. Commute covers vehicles, train types and walking. Food and Drinks combines meals, ingredients and beverages. Frequency also covers manner. The other categories are Study, Occupations, Books & Stationery, People & Relationships and Events.
+
+Choose lessons first. The category counts reflect those lessons, with repeated words counted once. Selecting multiple categories combines their words within the chosen lessons. The full Word reference has its own taxonomy below.
+
+## Reference lexical taxonomy
 
 Every record has one explicit primary group and subgroup, expressed by ID rather than inferred from its spelling, chapter or import origin.
 

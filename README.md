@@ -4,7 +4,7 @@ A bilingual English/Traditional Chinese Japanese study app with Lulu illustratio
 
 ## Learning sections
 
-- **Vocabulary** uses 149 distinct forms from 142 selected textbook rows. Intro covers the classroom words on p. 25. Select one or more lessons and a category for Matching, Rebuild or kanji practice. Both targets and wrong answers come from this bank.
+- **Vocabulary** uses 146 distinct forms from 139 selected textbook rows. Intro covers the classroom words on p. 25. Select one or more lessons and categories for Matching, Rebuild or kanji practice. Both targets and wrong answers come from this bank.
 - **Grammar & Sentences:** Question words, Sentence reordering, Particles & timetables, and Verbs & phrase completion. Topics and assistance levels are separate.
 - **Pictures & Dialogue:** interpret spatial pictures and practise everyday situational expressions. Normal/polite equivalents stay together.
 
@@ -16,7 +16,7 @@ The original inventory contains 338 lexical records, of which 328 are ready for 
 
 ## Implementation and content rules
 
-`dist/` is the deployed application. `content-repairs.js` supplies reviewed meanings without changing Japanese/IDs/chapters. `learning-taxonomy.js` defines intentional lexical membership by ID. `learning-navigation.js` defines task homes, canonical scene ownership, scopes and compatibility aliases. The separate [Vocab bank](dist/textbook-vocabulary.js) records each source lesson, printed page, section and row. The printed country list supplies p. 29 rows 1–10. Page 81 skips row 40 and includes 関連単語 1 (メキシコ). The six classroom terms on p. 25 and six rows with alternative forms bring the selection to 151 forms before merging repeated 試験 and 宿題. English glosses and the introductory Chinese glosses were supplied for practice. The other Chinese glosses follow the scans. The app shows printed kana and uses hiragana for Rebuild.
+`dist/` is the deployed application. `content-repairs.js` supplies reviewed meanings without changing Japanese/IDs/chapters. `learning-taxonomy.js` defines intentional lexical membership by ID. `learning-navigation.js` defines task homes, canonical scene ownership, scopes and compatibility aliases. The separate [Vocab bank](dist/textbook-vocabulary.js) records each source lesson, printed page, section and row. The bank excludes 行きます, 来ます and 帰ります. The printed country list supplies p. 29 rows 1–10. Page 81 skips row 40 and includes 関連単語 1 (メキシコ). The six classroom terms on p. 25 and six rows with alternative forms bring the selection to 148 forms before merging repeated 試験 and 宿題. English glosses and the introductory Chinese glosses were supplied for practice. The other Chinese glosses follow the scans. The app shows printed kana and uses hiragana for Rebuild.
 
 Read [learning hierarchy, classification decisions and compatibility](docs/learning-navigation.md). Internal provenance and the previous exercise-format review remain in [developer documentation](docs/exam-practice.md); those technical details are not shown in study views.
 
@@ -35,6 +35,7 @@ After changing deployed assets:
 ```sh
 node scripts/build-pwa.cjs
 node tests/pwa.cjs
+node tests/textbook-vocabulary.cjs
 node tests/chapter-import.cjs
 node tests/verify.cjs
 node tests/chapters-3-4.cjs
@@ -51,6 +52,7 @@ node scripts/audit-lulu-visuals.cjs
 With Playwright and Chromium available, run the current mobile/desktop bilingual workflow suite against the local server:
 
 ```sh
+CHROMIUM_PATH=/usr/bin/chromium node tests/textbook-browser.cjs
 CHROMIUM_PATH=/usr/bin/chromium node tests/navigation-browser.cjs
 CHROMIUM_PATH=/usr/bin/chromium node tests/chapter-chips-browser.cjs
 CHROMIUM_PATH=/usr/bin/chromium node tests/lulu-browser.cjs
