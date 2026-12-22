@@ -100,10 +100,12 @@ function standaloneVocabulary(){
  const chips=categories.map(([id,label])=>`<button type="button" class="filter-chip quiz2-category" id="chip-learning-vocabulary-group-${esc(id)}" data-filter-chip="learning" data-chip-scope="vocabulary" data-chip-field="group" data-chip-value="${esc(id)}" aria-pressed="${s.group===id}" tabindex="${s.group===id?0:-1}">${s.group===id?quiz2CheckIcon():''}${esc(label)}</button>`).join('');
  const off=!words.length,kanji=words.some(w=>vocabEligibleKanji(w).length);
  const button=(method,en,zh,tone='')=>`<button type="button" class="button${tone?' '+tone:''}" data-learning-start="${method}" data-scope="vocabulary" ${off?'disabled':''}>${nL(en,zh)}</button>`;
- const rows=quiz2PairRows(words), cards=rows.map(row=>{
-  const card=quiz2Card(row,w=>{const kana=w.kana||w.jp||'',form=String(w.c||'').trim(),distinct=form&&form!==kana&&!/^(?:X|×|[-—–?？]+)$/iu.test(form);const note=learningWordNote(w);return `<div class="quiz2-form"><p class="quiz2-head"><span class="quiz2-kana jp" lang="ja">${esc(kana)}</span>${distinct?`<span class="quiz2-sep" aria-hidden="true"> • </span><span class="quiz2-kanji jp" lang="ja">${esc(form)}</span>`:''}</p><p class="quiz2-meaning">${esc(nL(w.en,w.zh))}</p>${note?`<p class="small quiz2-note">${esc(note)}</p>`:''}</div>`;}),details=row.map(w=>{const related=DIALOGUE_ENTRIES.filter(q=>dialogueForms(q).some(f=>f.word===w.id));return `<div><p>${esc(sourceTag(w))}${WORD_CLASSIFICATION.get(w.id).tags.includes('counter')?' · '+nL('Counter','量詞'):''} · ${esc(translateText(status(w.id)))}</p>${related.map(q=>`<button class="scope-link" data-related-scene="${esc(q.id)}">${nL('Related practice','相關練習')}: ${esc(nL(q.scene,q.sceneZh||translateText(q.scene)))}</button>`).join('')}</div>`;}).join('');
-  return card.replace('</article>',`<details class="standalone-card-details"><summary>${nL('Details','詳情')}</summary>${details}</details></article>`);
- }).join('');
+ const cards=quiz2PairRows(words).map(row=>quiz2Card(row,w=>{
+  const kana=w.kana||w.jp||'',form=String(w.c||'').trim();
+  const distinct=form&&form!==kana&&!/^(?:X|×|[-—–?？]+)$/iu.test(form);
+  const note=learningWordNote(w);
+  return `<div class="quiz2-form"><p class="quiz2-head"><span class="quiz2-kana jp" lang="ja">${esc(kana)}</span>${distinct?`<span class="quiz2-sep" aria-hidden="true"> • </span><span class="quiz2-kanji jp" lang="ja">${esc(form)}</span>`:''}</p><p class="quiz2-meaning">${esc(nL(w.en,w.zh))}</p>${note?`<p class="small quiz2-note">${esc(note)}</p>`:''}</div>`;
+ })).join('');
  const categoryName=categories.find(([id])=>id===s.group)[1];
  const previewTitle=`<h2 class="quiz2-preview-title">
   ${esc(categoryName)}

@@ -273,7 +273,4 @@ h2{font-size:22px;line-height:1.35}h3{font-size:18px}
 /* Standalone vocabulary uses the compact Quiz 2 layout with its own filters. */
 .standalone-vocabulary .quiz2-categories .filter-chip-options{display:flex;flex-wrap:nowrap;overflow-x:auto}
 .standalone-vocabulary .quiz2-categories .filter-chip{flex:0 0 auto}
-.standalone-card-details summary{cursor:pointer;color:var(--md-primary)}
-.standalone-card-details{grid-column:1/-1;font-size:14px;color:var(--md-on-surface-variant)}
-.standalone-card-details p{margin:8px 0}
 .vocab-rebuild-bank .tile:disabled:not(.selected){visibility:visible}
