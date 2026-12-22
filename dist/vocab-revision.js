@@ -111,6 +111,9 @@ function vocabCommitFeedback(round,ok){
   luluCommitFeedback(round,{key:`vocab:${round.q?.stage||''}:${round.q?.id||''}:${round.q?.char||''}:${ok}:${Date.now()}`,correct:ok?1:0,total:1});
   if(round.activity==='adaptive')round.answered=(round.answered||0)+1;
 }
+function vocabRebuildFull(round,limit){
+  return round.chosen.filter(Number.isInteger).length===limit;
+}
 function vocabSubmit(round){
   if(round.checked&&round.activity==='rebuild'&&state.learningReturn==='vocabulary-content')return;
   const word=wordBy(round.q.id);
@@ -140,7 +143,7 @@ function vocabSubmit(round){
   }
   if(round.q.stage==='rebuild'){
     const target=vocabularyReading(word),answer=round.chosen.map(index=>round.tileBank[index]).join('');
-    if(!rebuildReady(answer,target))return;
+    if(!vocabRebuildFull(round,kanaUnits(target).length))return;
     const ok=rebuildCorrect(answer,target);
     round.checked=true;round.final=true;round.result=ok;vocabCommitFeedback(round,ok);
     if(round.activity==='rebuild'&&state.learningReturn==='vocabulary-content')record('vocabularyRebuild',word.id,ok);
@@ -200,8 +203,12 @@ function vocabDiffText(kind){return kind==='missing'?nL('A stroke is missing.','
 function vocabRebuildPrompt(word){return hasKanji(word)&&word.c&&word.c!=='X'?`<h2 class="jp vocab-target" lang="ja">${esc(word.c)}</h2>`:'';}
 function vocabRebuildCard(round){
   const word=wordBy(round.q.id),target=vocabularyReading(word),limit=kanaUnits(target).length;
+  const full=vocabRebuildFull(round,limit);
   const slots=Array.from({length:limit},(_,i)=>{const index=round.chosen[i];return index==null?`<span class="vocabulary-slot empty">${i+1}</span>`:`<button type="button" class="tile jp vocabulary-slot filled" data-vocab="slot" data-vocab-index="${i}" ${round.checked?'disabled':''}>${esc(round.tileBank[index])}</button>`;}).join('');
-  const bank=round.checked?'':`<div class="token-bank">${round.tileBank.map((unit,index)=>`<button type="button" class="tile jp ${round.chosen.includes(index)?'selected':''}" data-vocab="tile" data-vocab-index="${index}" ${round.chosen.includes(index)||round.checked?'disabled':''}>${esc(unit)}</button>`).join('')}</div>`;
+  const bank=round.checked?'':`<div class="token-bank vocab-rebuild-bank">${round.tileBank.map((unit,index)=>{
+    const selected=round.chosen.includes(index);
+    return `<button type="button" class="tile jp ${selected?'selected':''}" data-vocab="tile" data-vocab-index="${index}" ${selected||full?'disabled':''}>${esc(unit)}</button>`;
+  }).join('')}</div>`;
   return `<p class="vocab-instruction">${esc(nL('Rebuild the reading.','重組讀音。'))}</p>${vocabRebuildPrompt(word)}<p class="lexical-meaning">${esc(vocabMeaning(word))}</p><div class="token-area vocabulary-answer-slots">${slots}</div>${bank}`;
 }
 function vocabRecallCard(round){
@@ -221,7 +228,7 @@ function vocabRevisionPage(){
   const body=round.activity==='adaptive'&&round.phase==='preview'?vocabPreviewCard(round):round.q?.stage==='match'?vocabMatchCard(round):round.q?.stage==='translate'?vocabTranslateCard(round):round.q?.stage==='kanji'?vocabKanjiCard(round):round.q?.stage==='rebuild'?vocabRebuildCard(round):round.q?.stage==='recall'?vocabRecallCard(round):vocabPreviewCard(round);
   const extra=round.feedback==='wrong'&&round.q?.stage==='rebuild'?`<p class="jp" lang="ja">${esc(vocabularyReading(wordBy(round.q.id)))}</p>`:'';
   const notice=round.feedback?`<div class="quiz2-result">${quiz2Notice(round.feedback,round,extra)}</div>`:'';
-  const ready=round.phase==='preview'||round.q?.stage==='match'&&round.selected||round.q?.stage==='translate'&&round.selected||round.q?.stage==='kanji'&&round.selected!=null||round.q?.stage==='rebuild'&&rebuildReady(round.chosen.map(i=>round.tileBank[i]).join(''),vocabularyReading(wordBy(round.q.id)))||round.q?.stage==='recall';
+  const ready=round.phase==='preview'||round.q?.stage==='match'&&round.selected||round.q?.stage==='translate'&&round.selected||round.q?.stage==='kanji'&&round.selected!=null||round.q?.stage==='rebuild'&&vocabRebuildFull(round,kanaUnits(vocabularyReading(wordBy(round.q.id))).length)||round.q?.stage==='recall';
   const action=round.phase==='preview'?`<button type="button" class="button primary" data-vocab="continue">${nL('Continue','繼續')}</button>`:round.final?`<button type="button" class="button primary" data-vocab="next">${nL('Next','下一個')}</button>`:round.q?.stage==='match'||round.q?.stage==='translate'?'':`<button type="button" class="button primary" data-vocab="submit" ${ready?'':'disabled'}>${nL('Submit','提交')}</button>`;
   return `<section class="study-wrap vocab-revision"><h1 class="sr-only">${esc(vocabStageLabel(round))}</h1>${body}${notice}<div class="card-actions">${action}</div></section>`;
 }
@@ -232,7 +239,13 @@ document.addEventListener('click',event=>{
   const kind=button.dataset.vocab;
   if(kind==='choice'&&!round.checked){round.selected=button.dataset.vocabId;vocabSubmit(round);render();return;}
   if(kind==='kanji'&&!round.checked){round.selected=Number(button.dataset.vocabIndex);render();return;}
-  if(kind==='tile'&&!round.checked){const index=Number(button.dataset.vocabIndex),hole=round.chosen.findIndex(item=>item==null);if(hole>=0)round.chosen[hole]=index;else round.chosen.push(index);round.feedback=null;render();return;}
+  if(kind==='tile'&&!round.checked){
+    const index=Number(button.dataset.vocabIndex),limit=kanaUnits(vocabularyReading(wordBy(round.q.id))).length;
+    if(!Number.isInteger(index)||index<0||index>=round.tileBank.length||round.chosen.includes(index)||vocabRebuildFull(round,limit))return;
+    const hole=round.chosen.findIndex(item=>item==null);
+    if(hole>=0)round.chosen[hole]=index;else round.chosen.push(index);
+    round.feedback=null;render();return;
+  }
   if(kind==='slot'&&!round.checked){round.chosen[Number(button.dataset.vocabIndex)]=null;round.feedback=null;render();return;}
   if(kind==='continue'){vocabAdvanceAdaptive(round);render();return;}
   if(kind==='submit'){vocabSubmit(round);render();return;}
