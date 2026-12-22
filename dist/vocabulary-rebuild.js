@@ -28,7 +28,7 @@ function rebuildTileInputs(round,target,prefix='vocabulary'){
   return `<p class="small muted" style="margin-top:var(--space-4)">Build the reading. Watch for similar kana, long vowels and small letters.</p><div class="token-area vocabulary-answer-slots ${round.chosen.length?'filled':''}" role="group" aria-label="Your hiragana answer">${vocabularyAnswerSlots(round,limit,prefix)}</div><div class="token-bank vocabulary-tile-bank" aria-label="Hiragana bank">${round.tileBank.map((unit,index)=>`<button class="tile jp ${round.chosen.includes(index)?'selected':''}" lang="ja" data-${prefix}-tile="${index}" ${round.checked||round.chosen.includes(index)?'disabled':''}>${esc(unit)}</button>`).join('')}</div><div class="small muted">${round.chosen.length} / ${limit} units</div>`;
 }
 function rebuildTileControls(round,target,prefix='vocabulary'){
-  return `<div class="card-actions">${button('Clear',`${prefix}Clear`,'ghost')}${button('Undo',`${prefix}Undo`,'ghost',round.chosen.length?'':'disabled')}${button('Check answer',`${prefix}Check`,'primary',rebuildReady(round.chosen.map(i=>round.tileBank[i]).join(''),target)?'':'disabled')}</div><div style="text-align:center;margin-top:var(--space-4)"><button class="scope-link" data-action="${prefix}Reveal">Show answer & mark for review</button></div>`;
+  return `<div class="card-actions">${button('Clear',`${prefix}Clear`,'ghost')}${button('Undo',`${prefix}Undo`,'ghost',round.chosen.length?'':'disabled')}${button('Check answer',`${prefix}Check`,'primary',rebuildReady(round.chosen.map(i=>round.tileBank[i]).join(''),target)?'':'disabled')}</div><div style="text-align:center;margin-top:var(--space-4)"><button class="scope-link" data-action="${prefix}Reveal">Show answer</button></div>`;
 }
 function vocabularyRebuildCard(){
   const w=wordBy(current()),r=state.round,target=vocabularyReading(w),limit=kanaUnits(target).length;
@@ -43,7 +43,7 @@ function vocabularyAction(action){
     const target=vocabularyReading(wordBy(current()));
     if(action==='vocabularyCheck'&&!rebuildReady(vocabularyAnswer(),target))return;
     const ok=action==='vocabularyCheck'&&rebuildCorrect(vocabularyAnswer(),target);
-    r.result=ok;r.revealed=action==='vocabularyReveal';record('vocabularyRebuild',current(),ok);completeRound(ok);
+    r.result=ok;r.revealed=action==='vocabularyReveal';completeRound(ok);
   }else return;
   render();
 }

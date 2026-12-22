@@ -1,6 +1,6 @@
 # Kotoba
 
-A bilingual English/Traditional Chinese Japanese study app with local progress, Lulu illustrations and offline PWA support. It has no runtime network dependencies or account requirement.
+A bilingual English/Traditional Chinese Japanese study app with Lulu illustrations and offline PWA support. It has no runtime network dependencies or account requirement.
 
 ## Learning sections
 
@@ -20,7 +20,7 @@ The original inventory contains 338 lexical records, of which 328 are ready for 
 
 Read [learning hierarchy, classification decisions and compatibility](docs/learning-navigation.md). Internal provenance and the previous exercise-format review remain in [developer documentation](docs/exam-practice.md); those technical details are not shown in study views.
 
-Progress and active timed practice use the existing browser localStorage keys. Handwriting is self-assessed, with no automatic recognition. Unicode composition is normalised for grading while small kana, long vowels and duplicate-token counts remain significant.
+Kotoba saves preferences and an unfinished timed quiz in the browser. Scores and missed items are available during the current session. The app removes legacy practice history and completed quiz results from local storage on upgrade. Handwriting is self-assessed, with no automatic recognition. Unicode composition is normalised for grading while small kana, long vowels and duplicate-token counts remain significant.
 
 ## Local preview and checks
 
@@ -67,4 +67,4 @@ See the [design and chapter-selection review](docs/design-selection/README.md) f
 
 The manifest and service worker use relative paths for both project Pages and `dist/` hosting. Open the app online once to cache the release. Updates require explicit activation or closing existing clients; active rounds are not automatically reloaded. Browser installation controls remain available, with no automatic installation prompt.
 
-The `Publish GitHub Pages` workflow verifies and publishes only `dist/` on pushes to `main`. Configure GitHub Actions as the repository’s Pages build source. Lulu assets, accessibility settings, local progress and explicit PWA update behaviour are retained.
+The `Publish GitHub Pages` workflow verifies and publishes only `dist/` on pushes to `main`. Configure GitHub Actions as the repository’s Pages build source. Lulu assets, accessibility settings and explicit PWA update behaviour are retained.

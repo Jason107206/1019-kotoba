@@ -1,6 +1,5 @@
 'use strict';
 // Quiz 2 Revision reuses existing records. It does not copy Japanese into new word IDs.
-progress.particleMatching||={};
 const QUIZ2_SKIP=new Set(['linking','everyday']);
 const QUIZ2_GROUPS=[
  ['facilities','Facilities','設施'],
@@ -298,8 +297,8 @@ function quiz2RebuildCheck(){
  const complete=r.chosen.filter(slot=>Number.isInteger(slot)).length===kanaUnits(target).length;
  const ok=complete&&rebuildCorrect(vocabularyAnswer(),target);
  r.attempts=(r.attempts||0)+1;r.skipNote=false;
- if(ok){r.final=true;r.checked=true;r.result=true;r.feedbackKind='correct';record('vocabularyRebuild',w.id,true);luluCommitFeedback(r,{key:item.key+':'+w.id+':correct',correct:1});}
- else if(!complete||r.attempts>1){r.final=true;r.checked=true;r.result=false;r.feedbackKind='wrong';item.missed=true;if(!r.missed.includes(item.key))r.missed.push(item.key);if(!complete&&!item.reviewed){item.reviewed=true;r.requeue=true;}record('vocabularyRebuild',w.id,false);luluCommitFeedback(r,{key:item.key+':'+w.id+':wrong',correct:0});}
+ if(ok){r.final=true;r.checked=true;r.result=true;r.feedbackKind='correct';luluCommitFeedback(r,{key:item.key+':'+w.id+':correct',correct:1});}
+ else if(!complete||r.attempts>1){r.final=true;r.checked=true;r.result=false;r.feedbackKind='wrong';item.missed=true;if(!r.missed.includes(item.key))r.missed.push(item.key);if(!complete&&!item.reviewed){item.reviewed=true;r.requeue=true;}luluCommitFeedback(r,{key:item.key+':'+w.id+':wrong',correct:0});}
  else{r.final=false;r.checked=false;r.result=false;r.feedbackKind='retry';luluCommitFeedback(r,{key:item.key+':'+w.id+':retry',correct:0});}
  render();
 }
@@ -360,8 +359,8 @@ function quiz2Check(){const r=state.round;if(!r||r.final||r.mode!=='particle')re
  const item=particleCurrent();if(!item)return;
  const complete=particleReady(),results=item.answers.map((answer,i)=>answer===r.blanks[i]),ok=complete&&results.every(Boolean);
  r.attempts=(r.attempts||0)+1;r.results=results;
- if(ok){r.final=true;r.checked=true;r.result=true;r.feedbackKind='correct';r.correct++;record('particleMatching',item.id,true);luluCommitFeedback(r,{key:item.id+':correct',correct:1});}
- else if(!complete||r.attempts>1){r.final=true;r.checked=true;r.result=false;r.feedbackKind='wrong';if(!r.missed.includes(item.id))r.missed.push(item.id);if(!complete&&!(r.reviewed||[]).includes(item.id)){r.reviewed=r.reviewed||[];r.reviewed.push(item.id);r.requeue=true;}record('particleMatching',item.id,false);luluCommitFeedback(r,{key:item.id+':wrong',correct:0});}
+ if(ok){r.final=true;r.checked=true;r.result=true;r.feedbackKind='correct';r.correct++;luluCommitFeedback(r,{key:item.id+':correct',correct:1});}
+ else if(!complete||r.attempts>1){r.final=true;r.checked=true;r.result=false;r.feedbackKind='wrong';if(!r.missed.includes(item.id))r.missed.push(item.id);if(!complete&&!(r.reviewed||[]).includes(item.id)){r.reviewed=r.reviewed||[];r.reviewed.push(item.id);r.requeue=true;}luluCommitFeedback(r,{key:item.id+':wrong',correct:0});}
  else{r.final=false;r.checked=false;r.result=false;r.feedbackKind='retry';luluCommitFeedback(r,{key:item.id+':retry',correct:0});}
  if(r.final&&r.index===r.ids.length-1&&!r.requeue)luluPrepareSummary(r,r.correct,r.ids.length);render();
 }

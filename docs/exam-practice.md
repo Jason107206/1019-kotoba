@@ -30,8 +30,8 @@ The mini exam deliberately uses **20 available practice marks**, with 12 grammar
 - Varied, coherent daily study/work timetables: particle blanks, verb blanks, phrase completion and full sentence writing.
 - Whole/partial dialogue recall, contextual WH questions, exact slot boundaries and specified source/polite forms. No keyword grading; no unreviewed alternative answers.
 - Two-speaker demonstrative blanks and three-book panels with near-you, near-listener and far zones. Standalone and noun-modifying use-once sets reuse Lulu scenes.
-- Number recall using the existing number prompts and readings. Kana-slot counting preserves small kana, stop kana and long vowels. Complete-answer drawing pads use explicit self-assessment, separately stored; no recognition claim. Handwriting self-check is excluded from the scored mini exam.
-- Separate particle, verb-form, word-order, WH, demonstrative, reading and kanji progress. Assisted, unassisted and handwriting self-check results remain separate. Weakness recommendations use demonstrated unassisted accuracy. Existing progress keys remain intact.
+- Number recall using the existing number prompts and readings. Kana-slot counting preserves small kana, stop kana and long vowels. Complete-answer drawing pads use explicit self-assessment; no recognition claim. Handwriting self-check is excluded from the scored mini exam.
+- Scores, feedback and retries apply to the current round. No skill history is stored.
 
 ## Limits imposed by the database
 

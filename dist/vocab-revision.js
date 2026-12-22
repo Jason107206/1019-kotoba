@@ -165,14 +165,12 @@ function vocabSubmit(round){
     if(!vocabRebuildFull(round,kanaUnits(target).length))return;
     const ok=rebuildCorrect(answer,target);
     round.checked=true;round.final=true;round.result=ok;vocabCommitFeedback(round,ok);
-    if(round.activity==='rebuild'&&state.learningReturn==='vocabulary-content')record('vocabularyRebuild',word.id,ok);
     if(round.activity==='adaptive'){vocabEnqueue(round,ok?{id:word.id,stage:'recall'}:{id:word.id,stage:'rebuild'});if(!ok)vocabAddExtra(round,1);}
     else if(ok)vocabMarkComplete(round,word.id);
     return;
   }
   const result=gradeWord(word,round.b,round.c,true),ok=result.score===1&&!(!String(round.b||'').trim()||word.c!=='X'&&!String(round.c||'').trim());
   round.result=result;round.checked=true;round.final=true;round.revealed=!ok;vocabCommitFeedback(round,ok);
-  if(round.activity==='recall'&&state.learningReturn==='vocabulary-content')record('words',word.id,ok);
   if(round.activity==='adaptive'){if(ok)vocabMarkComplete(round,word.id);else{vocabEnqueue(round,{id:word.id,stage:'rebuild'});vocabAddExtra(round,2);}}
   else if(ok)vocabMarkComplete(round,word.id);
 }

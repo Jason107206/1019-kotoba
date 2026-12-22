@@ -155,7 +155,7 @@ for(const [ch,page,section,row,forms,printed] of TEXTBOOK_ROWS){
   for(const [id,jp,written,zh,en] of forms){
     const existing=TEXTBOOK_BY_ID.get(id);
     // 試験 and 宿題 also occur in the introduction. Keep the later printed
-    // gloss, both source locations, and a single progress ID.
+    // gloss, both source locations, and a single practice ID.
     if(existing){
       existing.chapters.push(ch);
       existing.textbookSources.push(source);

@@ -45,9 +45,9 @@ for(const id of ids){
     for(const key of ['id','en','zh','jp'])assert.equal(new Set(options.map(w=>w[key])).size,count);
   }
 }
-ev('learningChange("vocabulary","chapter",["0","6"]);record("vocabularyRebuild","intro-p25-8-1",true);save()');
+ev('learningChange("vocabulary","chapter",["0","6"]);save()');
 const after=runtime(JSON.parse(storage['kotoba-ch12-v1']));
 assert.equal(after.ev('vocabRevisionPool().length'),41);
-assert.equal(after.ev('progress.vocabularyRebuild["intro-p25-8-1"].wins'),1);
+assert.deepEqual(after.plain(after.ev('learningScope("vocabulary").chapter')),["0","6"]);
 assert.equal(after.ev('scopedWords("reference").length'),338);
-console.log('PASS: 142 printed rows, 149 distinct Vocab forms, lesson order, matching choices and saved Intro progress.');
+console.log('PASS: 142 printed rows, 149 distinct Vocab forms, lesson order, matching choices and saved Intro selection.');

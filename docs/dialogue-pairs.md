@@ -13,7 +13,7 @@ Dialogue now has 41 learning entries. Equivalent uses share one chip, one guide 
 
 The existing reception examples teach the last three as equivalent location uses. Country, company and university questions using どちら remain separate; they do not ask physical location. Brief thanks, an emphatic どうも before ありがとうございます, and complete introductory greetings remain distinct uses.
 
-Each pair retains its source form IDs, readings, translations, usage notes and chapter memberships. The normal form ID is the entry ID, with old polite IDs resolved through an alias map. Progress records are not deleted, reset or summed. After practice, each original form gets its own result at its existing progress key, including when one Rebuild form is correct and the other needs correction. Overall scoring and completed-round progress count the pair once.
+Each pair retains its source form IDs, readings, translations, usage notes and chapter memberships. The normal form ID is the entry ID, with old polite IDs resolved through an alias map. Each form gets immediate feedback. Overall scoring and completed-round progress count the pair once.
 
 Matching shows both forms and plausible distractors. Two choices must be selected and submitted; selection order does not matter. Learners can deselect choices, see 0/2–2/2 progress, and identify Normal and Polite in feedback. Single-form expressions retain immediate single-choice grading.
 
@@ -35,13 +35,13 @@ The last two questions reuse Chapter 2 sentence-bank examples (`p14-1` / `p14-3`
 
 The standalone なんじからなんじまで entry resolves to the existing なんじ entry. Its complete library opening-hours exchange remains a guide example. The existing Sentence Structure reference now includes から and まで in two Chapter 4 groups with four source-derived sentence exercises, bringing the total to 54 sentences / 18 groups. Chapter 4 is selectable there. The mock continues to sample Chapters 1–2 only.
 
-みせてください and じゃ、これをください are excluded from every Dialogue scope and game pool. Independent Vocabulary entries and historical progress remain intact. Removed selections fall back to valid entries; merged selections resolve to their canonical entry. Chapter/category selection uses the same active registry for content and games.
+みせてください and じゃ、これをください are excluded from every Dialogue scope and game pool. Removed selections fall back to valid entries; merged selections resolve to their canonical entry. Chapter/category selection uses the same active registry for content and games.
 
 Current scope counts: Introduction 5, Polite expressions 7, Replies 4, This and That 10, WH-words 15. Chapters 1–4 contain 6, 19, 13 and 3 entries respectively.
 
 ## Verification
 
-- `node tests/dialogue-pairs.cjs`: all 41 entries across both languages, categories, chapters and games; selection gating/deselection, independent banks, partial grading, progress preservation, explicit hints, の, removals, aliases and mock boundaries.
+- `node tests/dialogue-pairs.cjs`: all 41 entries across both languages, categories, chapters and games; selection gating/deselection, independent banks, partial grading, removal of stored history, explicit hints, の, removals, aliases and mock boundaries.
 - `CHROMIUM_PATH=/usr/bin/chromium node tests/dialogue-pairs-browser.cjs`: actual button/tile interactions at 320, 390, 768 and 1440px in English and Traditional Chinese; responsive guides, selection states, independent editing, partial feedback, retries, inline targets/hints and navigation.
 - `node tests/verify.cjs`, `node tests/chapters-3-4.cjs`, `node tests/chapter-import.cjs`, `node tests/number-matching.cjs`: app, source coverage, import repeatability and Number regression checks.
 - `node scripts/build-pwa.cjs` and `node tests/pwa.cjs`: complete offline assets and reproducible cache revision, including the new Dialogue module.

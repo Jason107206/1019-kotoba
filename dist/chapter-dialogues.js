@@ -112,7 +112,7 @@ const reusableLessonLabels={
 for(const q of CHAPTER_DIALOGUES)if(reusableLessonLabels[q.id])q.labels=reusableLessonLabels[q.id];
 
 // Dialogue retains communication expressions; the source lesson registry stays intact
-// for vocabulary, number practice, and existing progress IDs.
+// for vocabulary, number practice, and existing word IDs.
 const REMOVED_DIALOGUE_CATEGORIES=new Set(['numbers','time','days','activities','schedules','places']);
 for(let i=DIALOGUE_CATEGORIES.length-1;i>=0;i--)if(REMOVED_DIALOGUE_CATEGORIES.has(DIALOGUE_CATEGORIES[i].id))DIALOGUE_CATEGORIES.splice(i,1);
 for(let i=DIALOGUES.length-1;i>=0;i--)if(REMOVED_DIALOGUE_CATEGORIES.has(DIALOGUES[i].category))DIALOGUES.splice(i,1);
