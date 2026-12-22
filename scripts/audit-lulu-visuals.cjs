@@ -2,7 +2,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{ev,plain}=require('../tests/runtime.cjs')();
 const before=JSON.parse(fs.readFileSync('reports/lulu-visual-audit-before.json'));
 const plans=plain(ev('LULU_WORD_PLANS')),words=plain(ev('WORDS.map(w=>({id:w.id,en:w.en,chapter:w.chapter,ready:wordGameReady(w)}))'));
-assert.equal(words.length,Object.keys(plans).length);
+const wordIds=plain(ev('[...new Set([...WORDS,...VOCABULARY_WORDS].map(w=>w.id))].sort()'));
+assert.deepEqual(wordIds,Object.keys(plans).sort());
 const sections=plain(ev('STUDY_MODES.map(m=>({id:m.id,label:m.label,icon:m.symbol}))'));
 const sourceFiles=fs.readdirSync('dist').filter(f=>f.endsWith('.js'));
 const literals=[...new Set(sourceFiles.flatMap(f=>[...fs.readFileSync('dist/'+f,'utf8').matchAll(/\bicon\(['"]([^'"]+)['"]\)/g)].map(m=>m[1])))].sort();
@@ -27,4 +28,4 @@ const audit={baseCommit:'cfc5a2602955e9a744594f328d341fec33a4fa2a',inventory:{le
 audit.scenes=sceneRows;audit.sentencePatterns=sentenceRows;
 assert.ok(audit.words.every(w=>w.replacement));fs.writeFileSync('reports/lulu-visual-audit.json',JSON.stringify(audit,null,2)+'\n');
 fs.writeFileSync('reports/lulu-atlas-registry.json',JSON.stringify(plain(ev('({assets:LULU_ASSETS,poses:LULU_ART,feedback:LULU_FEEDBACK_POOLS})')),null,2)+'\n');
-console.log(`PASS: ${words.length} canonical visual plans, ${activeScenes.length} scenes, ${audit.icons.length} icon keys; no missing literal icon keys.`);
+console.log(`PASS: ${wordIds.length} unique visual plans, ${activeScenes.length} scenes, ${audit.icons.length} icon keys; no missing literal icon keys.`);

@@ -4,7 +4,7 @@ The runtime hierarchy is defined in `learning-taxonomy.js` (lexical membership) 
 
 ## Primary homes
 
-- **Vocabulary:** meanings, readings and written forms. The textbook bank provides 146 distinct forms for vocabulary practice. Word reference contains all 338 records, with short availability messages for the ten unresolved readings. Recall, Rebuild, typed Kanji recall and Kanji Writing use readiness checks.
+- **Vocabulary:** meanings, readings and written forms. The combined textbook and Assignment 1 bank provides 193 distinct forms for vocabulary practice. Word reference contains all 338 records, with short availability messages for the ten unresolved readings. Recall, Rebuild, typed Kanji recall and Kanji Writing use readiness checks.
 - **Grammar & Sentences:** Question words; Sentence reordering; Particles & timetables; Verbs & phrase completion. A task must be selected before methods are offered. Topic families and chapters intersect. Question-word conversations are counted as 15 canonical scenes / 18 forms.
 - **Pictures & Dialogue:** Picture conversations (9 scenes / 12 forms) and Situational expressions (17 scenes / 17 forms). All-groups rounds deduplicate scenes by canonical ID. Independent methods reuse existing partial- or whole-response questions; multiple-blank practice reuses the eight existing picture questions.
 
