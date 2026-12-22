@@ -173,7 +173,13 @@ function luluPreviewFocus(plan,word){
  if(c==='counter'){const key=plan.unit==='age'?'cake':plan.unit==='price'?'badge':plan.unit==='floor'?'company':'number-board',text=plan.unit==='price'?'¥ '+plan.number:plan.unit==='floor'?plan.number+'F':String(plan.number??'');return icon(key,28,6,104)+label(text);}
  if(c==='clock'){const text=word.id==='4-15'?'3:30':word.id==='4-14a'?'0:02':word.id==='4-14b'?'0:01':word.id==='4-12'?'NOW':word.id==='4-21'?'12:00':'2:00';return icon('clock',28,6,104)+label(text);}
  if(c==='date'||c==='calendar'||c==='weekday'){const text=c==='weekday'?['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][plan.day]:c==='date'?String(plan.number):'';return icon('calendar',28,6,104)+label(text);}
- if(c==='question'){const key=plan.object==='floor'?'company':plan.object==='price'?'badge':plan.object==='age'?'cake':plan.object==='person'?null:(plan.object||'book');if(!key)return '';const mark=plan.object==='floor'?'?F':plan.object==='price'?'¥ ?':'?';return icon(key,24,4,108)+luluDiagramText(mark,80,150,mark==='?'?30:18);}
+ if(c==='question'){
+  // People and groups of books use the full question scene.
+  if(plan.object==='person'||plan.object==='many')return '';
+  const key=plan.object==='floor'?'company':plan.object==='price'?'badge':plan.object==='age'?'cake':(plan.object||'book');
+  const mark=plan.object==='floor'?'?F':plan.object==='price'?'¥ ?':'?';
+  return icon(key,24,4,108)+luluDiagramText(mark,80,150,mark==='?'?30:18);
+ }
  if(c==='relative'){const boxes=[-1,0,1].map((n,i)=>`<rect x="${16+i*44}" y="36" width="36" height="56" rx="6" fill="${n===Math.sign(plan.offset||0)?'#cab9df':'#fff4df'}" stroke="#925b38" stroke-width="3"/>`).join('');return boxes+label(plan.offset<0?'BEFORE':plan.offset>0?'AFTER':'NOW',128);}
  if(c==='frequency'){const bars=Array.from({length:7},(_,i)=>`<rect x="${14+i*19}" y="58" width="14" height="40" rx="3" fill="${plan.all||i===1||i===5?'#c8b5dc':'#fff4df'}" stroke="#925b38" stroke-width="2"/>`).join('');const mark=plan.period?icon(plan.period==='night'?'moon':'sun',112,6,36):'';return bars+mark+label(plan.all?'Every day':'Sometimes',128);}
  if(['start','end','and','next'].includes(c))return `<g stroke="#925b38" stroke-width="3"><rect x="16" y="36" width="50" height="58" rx="8" fill="${c==='start'?'#c7b4dd':'#fff4df'}"/><rect x="94" y="36" width="50" height="58" rx="8" fill="${c==='end'?'#c7b4dd':'#fff4df'}"/><path d="M68 65h22m-8-6 8 6-8 6" fill="none"/></g>`+label(c==='and'?'+':c==='start'?'START':c==='end'?'END':'NEXT',128);
