@@ -24,7 +24,7 @@ for(const [ch,count,forms] of [[3,36,54],[4,48,62]]){
 }
 assert.equal(ev('WORDS.filter(w=>w.kana==="そちら").length'),1);
 assert.deepEqual(plain(ev('wordChapters(wordBy("3-06"))')),[3,4]);
-assert.equal(ev('new Set(vocabularyStudySet("all").ids).size'),146);
+assert.equal(ev('new Set(vocabularyStudySet("all").ids).size'),187);
 assert.equal(ev('WORDS.filter(w=>w.kana==="おととい").length'),1);assert.equal(ev('WORDS.filter(w=>w.kana==="きのう").length'),1);
 assert.equal(ev('wordBy("4-28").c'),'X');assert.equal(ev('wordBy("4-r2").jp'),'ペキン');
 assert.equal(ev('wordBy("3-16a").jp'),'トイレ');assert.equal(ev('wordBy("3-16b").c'),'お手洗い');
